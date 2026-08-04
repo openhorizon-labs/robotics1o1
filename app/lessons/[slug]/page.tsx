@@ -1,0 +1,149 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { LessonControls } from "@/components/lesson-controls";
+import { ModuleNav } from "@/components/module-nav";
+import { Prose, plain } from "@/components/prose";
+import { Wordmark } from "@/components/wordmark";
+import { allLessons, getLesson, levels, totalLessons } from "@/lib/course";
+
+export function generateStaticParams() {
+  return allLessons.map(({ lesson }) => ({ slug: lesson.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/lessons/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const entry = getLesson(slug);
+  if (!entry) return { title: "Lesson not found — Robotics 1O1" };
+  return {
+    title: `${entry.lesson.title} — Robotics 1O1`,
+    description: plain(entry.lesson.summary),
+  };
+}
+
+export default async function LessonPage({ params }: PageProps<"/lessons/[slug]">) {
+  const { slug } = await params;
+  const entry = getLesson(slug);
+  if (!entry) notFound();
+
+  const { lesson, module, index, prev, next } = entry;
+  const sibling = (e: typeof prev) =>
+    e ? { slug: e.lesson.slug, code: e.lesson.code, title: e.lesson.title } : null;
+
+  return (
+    <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <header className="flex items-center justify-between border-b border-hair py-4">
+        <Link
+          href="/"
+          className="flex items-baseline gap-3 transition-colors hover:text-signal-deep"
+        >
+          <span className="t-data text-xs text-muted">←</span>
+          <Wordmark className="text-base" />
+        </Link>
+        <p className="t-data text-xs text-muted">
+          {String(index + 1).padStart(2, "0")}
+          <span className="text-hair"> / </span>
+          {totalLessons}
+        </p>
+      </header>
+
+      <div className="grid gap-12 py-12 lg:grid-cols-[15rem_1fr] lg:gap-16 lg:py-16">
+        <aside className="lg:sticky lg:top-10 lg:self-start">
+          <ModuleNav
+            moduleId={module.id}
+            moduleTitle={module.title}
+            lessons={module.lessons.map((l) => ({
+              slug: l.slug,
+              code: l.code,
+              title: l.title,
+            }))}
+            current={lesson.slug}
+          />
+        </aside>
+
+        <main className="min-w-0">
+          <p className="t-legend text-signal-deep">
+            {lesson.code} · {lesson.minutes} min
+            <span className="text-hair"> · </span>
+            <span className="text-muted">
+              {levels.find((l) => l.id === module.level)?.title}
+            </span>
+          </p>
+          <h1 className="t-display mt-4 text-[2.15rem] sm:text-[2.75rem]">
+            {lesson.title}
+          </h1>
+          <p className="mt-5 max-w-xl border-l-2 border-signal pl-4 text-[1.05rem] leading-relaxed text-muted">
+            <Prose text={lesson.summary} />
+          </p>
+
+          <div className="mt-10 max-w-xl space-y-6 text-[1.0125rem] leading-[1.75]">
+            {lesson.body.map((paragraph, i) => (
+              <p key={i}>
+                <Prose text={paragraph} />
+              </p>
+            ))}
+          </div>
+
+          <section className="mt-12 max-w-xl">
+            <h2 className="t-legend text-muted">Key ideas</h2>
+            <ul className="mt-4">
+              {lesson.keyIdeas.map((idea, i) => (
+                <li
+                  key={i}
+                  className="flex gap-4 border-b border-hair py-3 last:border-b-0"
+                >
+                  <span className="t-data mt-[3px] shrink-0 text-xs text-hair">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-[0.975rem] leading-relaxed"><Prose text={idea} /></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-10 max-w-xl border border-hair bg-panel p-5">
+            <h2 className="t-legend text-muted">Try it</h2>
+            <p className="mt-3 text-[0.975rem] leading-relaxed"><Prose text={lesson.practice} /></p>
+          </section>
+
+          <section className="mt-12 max-w-xl">
+            <h2 className="t-legend text-muted">Go deeper at the source</h2>
+            <ul className="mt-4">
+              {lesson.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-baseline gap-4 border-b border-hair py-3 transition-colors hover:bg-panel"
+                  >
+                    <span className="t-legend shrink-0 text-hair">
+                      {source.kind}
+                    </span>
+                    <span className="text-[0.95rem] leading-snug group-hover:text-signal-deep">
+                      {source.label}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="t-data ml-auto shrink-0 text-xs text-hair group-hover:text-signal-deep"
+                    >
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <LessonControls
+            slug={lesson.slug}
+            prev={sibling(prev)}
+            next={sibling(next)}
+          />
+        </main>
+      </div>
+    </div>
+  );
+}

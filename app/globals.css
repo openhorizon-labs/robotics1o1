@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  /* Bead-blasted aluminium ground, graphite ink, one safety-orange signal,
+     and a dimension-line blue reserved for technical annotation only. */
+  --color-ground: #e1e4e2;
+  --color-panel: #eef0ee;
+  --color-ink: #14171a;
+  --color-muted: #59605d;
+  --color-hair: #c6cac7;
+  --color-signal: #ff4a0f;
+  --color-signal-deep: #a82d07;
+  --color-measure: #2f55d4;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Soft highlighter blue. Orange stays reserved for state and action. */
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-measure) 22%, var(--color-panel));
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-measure);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Machine-signage display face: Archivo pushed wide, tight, and heavy. */
+  .t-display {
+    font-family: var(--font-display);
+    font-stretch: 115%;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.94;
+  }
+
+  /* Instrument legend: mono, small, wide-tracked, upper. */
+  .t-legend {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .t-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Technical terms that teach themselves. Dotted underline in the annotation
+     blue, matching the drawing convention for a dimension note. */
+  .term-wrap {
+    position: relative;
+    display: inline;
+  }
+
+  .term {
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: help;
+    border-bottom: 1px dotted var(--color-measure);
+    transition: background-color 120ms ease;
+  }
+
+  .term:hover,
+  .term:focus-visible,
+  .term[aria-expanded="true"] {
+    border-bottom-style: solid;
+    background-color: color-mix(in srgb, var(--color-measure) 12%, transparent);
+  }
+
+  .term-tip {
+    position: absolute;
+    bottom: calc(100% + 0.55rem);
+    left: 0;
+    z-index: 30;
+    display: block;
+    width: max-content;
+    max-width: min(20rem, 78vw);
+    padding: 0.65rem 0.8rem;
+    background-color: var(--color-ink);
+    color: var(--color-panel);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+    transition:
+      opacity 130ms ease,
+      transform 130ms ease,
+      visibility 130ms;
+  }
+
+  /* Small arrow pointing back down at the term. */
+  .term-tip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 1.1rem;
+    border: 5px solid transparent;
+    border-top-color: var(--color-ink);
+  }
+
+  .term-wrap:hover .term-tip,
+  .term:focus-visible + .term-tip,
+  .term-tip[data-pinned] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Keep the tooltip on screen for terms near the right edge. */
+  @media (max-width: 40rem) {
+    .term-tip {
+      left: auto;
+      right: 0;
+    }
+    .term-tip::after {
+      left: auto;
+      right: 1.1rem;
+    }
+  }
+
+  /* Graph-paper ground, used only inside the hero viewport. */
+  .grid-field {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-ink) 6%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-ink) 6%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
