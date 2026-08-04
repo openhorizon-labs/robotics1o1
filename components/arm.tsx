@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Prose } from "@/components/prose";
 
 /**
  * A three-link planar arm posed by how much of the course is finished.
@@ -201,7 +202,7 @@ export function Arm({ progress }: { progress: number }) {
         </svg>
 
         <span className="t-legend absolute top-3 left-3 text-muted">
-          Workspace · planar view
+          <Prose text="[[SERVO ON]] · [[3R PLANAR]]" />
         </span>
       </div>
 

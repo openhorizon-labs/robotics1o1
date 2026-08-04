@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LessonControls } from "@/components/lesson-controls";
 import { ModuleNav } from "@/components/module-nav";
 import { Prose, plain } from "@/components/prose";
+import { Search } from "@/components/search";
 import { Wordmark } from "@/components/wordmark";
 import { allLessons, getLesson, levels, totalLessons } from "@/lib/course";
 
@@ -42,11 +43,14 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
           <span className="t-data text-xs text-muted">←</span>
           <Wordmark className="text-base" />
         </Link>
-        <p className="t-data text-xs text-muted">
-          {String(index + 1).padStart(2, "0")}
-          <span className="text-hair"> / </span>
-          {totalLessons}
-        </p>
+        <div className="flex items-center gap-4">
+          <Search />
+          <p className="t-data text-xs text-muted">
+            {String(index + 1).padStart(2, "0")}
+            <span className="text-hair"> / </span>
+            {totalLessons}
+          </p>
+        </div>
       </header>
 
       <div className="grid gap-12 py-12 lg:grid-cols-[15rem_1fr] lg:gap-16 lg:py-16">

@@ -149,6 +149,25 @@
     }
   }
 
+  /* Command palette. Native <dialog> supplies focus trapping and Escape. */
+  .search-dialog {
+    width: min(38rem, calc(100vw - 2rem));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--color-ink);
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+  }
+
+  .search-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+
+  .search-dialog mark {
+    background-color: color-mix(in srgb, var(--color-signal) 22%, transparent);
+    color: inherit;
+  }
+
   /* Graph-paper ground, used only inside the hero viewport. */
   .grid-field {
     background-image:

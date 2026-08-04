@@ -574,6 +574,10 @@ const entries: Record<string, string> = {
     "Distributed evaluation where many labs run the same policies on their own robots, so results are not tied to one lab's setup.",
   "collision-checking":
     "Testing whether a robot in a given pose overlaps anything it should not. Planners call it tens of thousands of times, so its speed sets the planner's speed.",
+  "servo-on":
+    "The state where a robot's motor drives are powered and actively holding position. Servo off means the joints go limp.",
+  "3r-planar":
+    "Three revolute joints all rotating in one flat plane. The simplest arm that can both reach a point and choose the angle it arrives at.",
   "scaling-law":
     "A measured relationship showing how performance improves as data, model size or compute grows. Useful because it predicts whether more of something will help.",
 };

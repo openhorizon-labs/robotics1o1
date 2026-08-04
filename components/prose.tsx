@@ -1,18 +1,12 @@
 import { Term } from "@/components/term";
 import { define } from "@/lib/glossary";
+import { mark, split } from "@/lib/markup";
 
-/** Built fresh per call — a shared global regex carries `lastIndex` between calls. */
-const mark = () => /\[\[([^\]]+)\]\]/g;
-
-function split(inner: string): [lookup: string, shown: string] {
-  const i = inner.indexOf("|");
-  return i === -1 ? [inner, inner] : [inner.slice(0, i), inner.slice(i + 1)];
-}
+export { plain } from "@/lib/markup";
 
 /**
  * Renders lesson text, turning [[term]] and [[key|shown text]] markers into
- * hoverable definitions. Parsing happens on the server; only the individual
- * terms are client components.
+ * hoverable definitions. Only the individual terms are interactive.
  */
 export function Prose({ text }: { text: string }) {
   const parts: React.ReactNode[] = [];
@@ -40,9 +34,4 @@ export function Prose({ text }: { text: string }) {
 
   if (last < text.length) parts.push(text.slice(last));
   return <>{parts}</>;
-}
-
-/** Strips markers, for metadata and anywhere plain text is required. */
-export function plain(text: string) {
-  return text.replace(mark(), (_, inner: string) => split(inner)[1]);
 }

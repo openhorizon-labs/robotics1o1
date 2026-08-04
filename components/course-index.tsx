@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Arm } from "@/components/arm";
+import { Search } from "@/components/search";
 import { Wordmark } from "@/components/wordmark";
 import { useProgress } from "@/lib/progress";
 import type { Level } from "@/lib/types";
@@ -52,13 +53,16 @@ export function CourseIndex({
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-hair bg-ground py-4">
         <Wordmark className="text-base" />
-        <p className="t-data text-xs text-muted" aria-live="polite">
+        <div className="flex items-center gap-4">
+          <Search />
+          <p className="t-data text-xs text-muted" aria-live="polite">
           <span className="text-ink">{String(done.size).padStart(2, "0")}</span>
           <span className="text-hair"> / </span>
           {all.length} lessons
           <span className="text-hair"> · </span>
-          <span className="text-signal-deep">{Math.round(progress * 100)}%</span>
-        </p>
+            <span className="text-signal-deep">{Math.round(progress * 100)}%</span>
+          </p>
+        </div>
       </header>
 
       <section className="grid gap-10 border-b border-hair py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:py-20">
