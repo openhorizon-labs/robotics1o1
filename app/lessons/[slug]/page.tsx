@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonControls } from "@/components/lesson-controls";
 import { ModuleNav } from "@/components/module-nav";
+import { Figure } from "@/components/figures";
 import { Prose, plain } from "@/components/prose";
 import { Footer } from "@/components/footer";
 import { Search } from "@/components/search";
@@ -115,6 +116,45 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
               </p>
             ))}
           </div>
+
+          {lesson.figure && <Figure id={lesson.figure} />}
+
+          {lesson.worked && (
+            <section className="mt-12 max-w-xl border border-ink">
+              <div className="border-b border-hair bg-panel px-5 py-4">
+                <h2 className="t-legend text-signal-deep">Worked through</h2>
+                <p className="t-display mt-2 text-[1.35rem]">
+                  {lesson.worked.title}
+                </p>
+                <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">
+                  {lesson.worked.goal}
+                </p>
+              </div>
+
+              <ol className="px-5 py-2">
+                {lesson.worked.steps.map((step, i) => (
+                  <li key={i} className="border-b border-hair py-4 last:border-b-0">
+                    {step.note && (
+                      <p className="text-[0.925rem] leading-relaxed text-muted">
+                        {step.note}
+                      </p>
+                    )}
+                    {step.math && (
+                      <pre className="t-data mt-2 overflow-x-auto text-[0.95rem] leading-[1.7] whitespace-pre text-ink">
+                        {step.math}
+                      </pre>
+                    )}
+                  </li>
+                ))}
+              </ol>
+
+              {lesson.worked.result && (
+                <p className="border-t border-ink bg-panel px-5 py-4 text-[0.925rem] leading-relaxed">
+                  {lesson.worked.result}
+                </p>
+              )}
+            </section>
+          )}
 
           <section className="mt-12 max-w-xl">
             <h2 className="t-legend text-muted">Key ideas</h2>

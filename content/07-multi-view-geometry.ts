@@ -46,6 +46,7 @@ export const multiViewGeometry: Module = {
       ],
       practice:
         "Explain why a monocular camera cannot distinguish a model house from a real one.",
+      figure: "epipolar",
       sources: [ref.hartleyZisserman, ref.cs231a, ref.szeliski],
     },
     {

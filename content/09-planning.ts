@@ -45,6 +45,7 @@ export const planning: Module = {
         "Cost grows sharply with dimension. Fewer moving joints, faster planning.",
       ],
       practice: "Draw the C-space of a two-link arm with one circular obstacle.",
+      figure: "cspace",
       sources: [ref.mitPlanning, ref.cs287],
     },
     {
@@ -84,6 +85,7 @@ export const planning: Module = {
       ],
       practice:
         "Take a straight joint move and sketch its trapezoidal velocity profile.",
+      figure: "trapezoid",
       sources: [ref.cs223a, ref.mitTraj],
     },
     {

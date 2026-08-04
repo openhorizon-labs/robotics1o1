@@ -66,6 +66,21 @@ export const tamp: Module = {
       ],
       practice:
         "Compute the success rate of a 30-step task at 98% per-step reliability.",
+      worked: {
+        title: "Why long tasks fail even with a good policy",
+        goal: "See how per-step reliability compounds across a sequence.",
+        steps: [
+          { note: "Every step must succeed, and if failures are independent the probabilities multiply." },
+          { math: "P(task) = p^n" },
+          { note: "A policy right 95 times in 100 sounds strong. Run it twenty times in a row." },
+          { math: "0.95²⁰ = 0.358" },
+          { note: "Barely better than one attempt in three. Now improve the single step by two points." },
+          { math: "0.97²⁰ = 0.544" },
+          { note: "Two points per step became eighteen points on the task. Push the step to 99%." },
+          { math: "0.99²⁰ = 0.818" },
+        ],
+        result: "Per-step numbers hide long-horizon behaviour badly. It also explains hierarchy: split the task into four verified subgoals of five steps and each runs at 0.95⁵ = 0.77, retryable on its own instead of restarting everything.",
+      },
       sources: [ref.tampSurvey, ref.vlaSurvey, ref.robotLearningTutorial],
     },
     {

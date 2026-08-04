@@ -26,6 +26,22 @@ export const perception: Module = {
       ],
       practice:
         "Undistort an image and watch what happens to straight lines at the corners.",
+      figure: "pinhole",
+      worked: {
+        title: "From pixel to ray, and why depth is missing",
+        goal: "Turn a pixel into a direction, and see exactly what is lost.",
+        steps: [
+          { note: "A 3D point in camera coordinates projects onto the sensor by dividing by depth. That division is the whole story." },
+          { math: "u = fₓ · (X / Z) + cₓ\nv = f_y · (Y / Z) + c_y" },
+          { note: "Now invert it. Rearranging gives X and Y, but only ever as a multiple of Z." },
+          { math: "X = (u − cₓ) · Z / fₓ\nY = (v − c_y) · Z / f_y" },
+          { note: "Z never cancels. Set Z = 1 and you get a direction, not a position." },
+          { math: "d = ( (u − cₓ)/fₓ , (v − c_y)/f_y , 1 )" },
+          { note: "Every real point is somewhere along that ray, at an unknown distance." },
+          { math: "P = Z · d ,  for any Z > 0" },
+        ],
+        result: "The pixel fixes two numbers and leaves one free. That free parameter is depth, and recovering it needs a second view, a depth sensor, or an assumption about the scene.",
+      },
       sources: [ref.cs223a, ref.mitPose],
     },
     {
@@ -45,6 +61,21 @@ export const perception: Module = {
       ],
       practice:
         "Look at a depth image of a shiny object and note exactly where the data disappears.",
+      worked: {
+        title: "Why stereo accuracy collapses with distance",
+        goal: "Work out the depth error of a stereo pair, and see why it grows so fast.",
+        steps: [
+          { note: "Depth comes from disparity: the same point shifts between the two images by an amount set by baseline b, focal length f, and range Z." },
+          { math: "d = f · b / Z" },
+          { note: "Differentiate to see how a small disparity error becomes a depth error." },
+          { math: "dZ/dd = − f · b / d² = − Z² / (f · b)" },
+          { note: "So depth error scales with the square of range." },
+          { math: "ΔZ ≈ (Z² / (f · b)) · Δd" },
+          { note: "Put numbers on it. Take f = 700 px, b = 6 cm = 0.06 m, and disparity accurate to a quarter of a pixel." },
+          { math: "at Z = 1 m:  ΔZ ≈ (1 / 42) · 0.25 ≈ 6 mm\nat Z = 3 m:  ΔZ ≈ (9 / 42) · 0.25 ≈ 54 mm" },
+        ],
+        result: "Tripling the distance made the error nine times worse. That is why stereo is fine for a bin in front of the robot and useless across a room, and why widening the baseline buys accuracy directly.",
+      },
       sources: [ref.mitClutter, ref.mitPose],
     },
     {

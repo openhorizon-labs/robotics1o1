@@ -66,6 +66,7 @@ export const locomotion: Module = {
       ],
       practice:
         "Have someone nudge you and observe where your recovery foot lands relative to your motion.",
+      figure: "support-polygon",
       sources: [ref.mitUnder, ref.mitHumanoids],
     },
     {

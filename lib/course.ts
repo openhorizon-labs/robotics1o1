@@ -25,6 +25,7 @@ import { formalMethods } from "@/content/23-formal-methods";
 import { domains } from "@/content/24-domains";
 import { deployment } from "@/content/25-deployment";
 import { researchPractice } from "@/content/26-research-practice";
+import { figures } from "@/components/figures";
 import { define, glossary } from "@/lib/glossary";
 import {
   levels,
@@ -111,6 +112,12 @@ function validate(list: Module[]) {
 
       if (!lesson.sources.length) {
         throw new Error(`Lesson "${lesson.slug}" has no sources`);
+      }
+
+      if (lesson.figure && !figures[lesson.figure]) {
+        throw new Error(
+          `Lesson "${lesson.slug}" references figure "${lesson.figure}", which does not exist`,
+        );
       }
 
       // Every [[marked term]] must have a definition, or it would silently

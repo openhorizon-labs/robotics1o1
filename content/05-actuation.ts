@@ -66,6 +66,7 @@ export const actuation: Module = {
       ],
       practice:
         "Take a working PID loop, double the P gain, and describe what changes.",
+      figure: "pid-response",
       sources: [ref.cs223a, ref.modernRobotics],
     },
     {
@@ -106,6 +107,21 @@ export const actuation: Module = {
       ],
       practice:
         "Compute the [[CAN bus]] load for seven joints at 1 kHz with two frames each.",
+      worked: {
+        title: "Will the CAN bus carry your control loop?",
+        goal: "Check bus load before blaming your gains for bad tracking.",
+        steps: [
+          { note: "A CAN frame carrying eight data bytes costs roughly 110 bits once identifier, checksum and bit stuffing are counted." },
+          { math: "bits per frame ≈ 110" },
+          { note: "Each joint needs a command out and a state reply back: two frames per joint per cycle." },
+          { math: "frames per cycle = 7 joints × 2 = 14" },
+          { note: "At a 1 kHz control rate that is 14 000 frames every second." },
+          { math: "bits/s = 14 000 × 110 = 1.54 Mbit/s" },
+          { note: "Compare against a 1 Mbit/s bus." },
+          { math: "load = 1.54 / 1.00 = 154%" },
+        ],
+        result: "Over capacity before any other traffic. Frames queue, latency drifts, and the loop misses deadlines — which on a scope looks exactly like a badly tuned controller. The fixes are a faster bus, fewer frames per joint, or a lower rate. Retuning is not one of them.",
+      },
       sources: [ref.penn, ref.lerobot],
     },
   ],

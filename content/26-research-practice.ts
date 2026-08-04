@@ -86,6 +86,22 @@ export const researchPractice: Module = {
       ],
       practice:
         "Compute the confidence intervals for 14/20 and 12/20 and check whether they overlap.",
+      worked: {
+        title: "How wide is a 14-out-of-20 success rate?",
+        goal: "Put an honest interval on a typical hardware evaluation.",
+        steps: [
+          { note: "Start with the point estimate everyone reports." },
+          { math: "p̂ = 14 / 20 = 0.70" },
+          { note: "The standard error of a proportion depends on the rate and the sample size." },
+          { math: "SE = √( p̂(1 − p̂) / n )\n   = √( 0.70 × 0.30 / 20 )\n   = √0.0105 = 0.102" },
+          { note: "A 95% interval is roughly two standard errors either side." },
+          { math: "0.70 ± 1.96 × 0.102\n= 0.70 ± 0.20\n= [0.50 , 0.90]" },
+          { note: "Compare against a method scoring 12/20, which reports as 60%." },
+          { math: "12/20 → 0.60 ± 0.21 = [0.39 , 0.81]" },
+          { note: "The intervals overlap almost entirely. Ten points of apparent difference is not evidence of a difference." },
+        ],
+        result: "Separating 70% from 60% with confidence needs roughly 350 trials per condition, not 20. Either run them, or report the interval and stop claiming an improvement.",
+      },
       sources: [ref.robotLearningTutorial, ref.vlaSurvey],
     },
     {

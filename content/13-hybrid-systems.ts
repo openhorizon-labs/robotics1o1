@@ -46,6 +46,7 @@ export const hybridSystems: Module = {
       ],
       practice:
         "Choose the Poincaré section for a hopping robot and say what state you would record.",
+      figure: "limit-cycle",
       sources: [ref.mitLimitCycles, ref.mitUnder, ref.mitSimpleLegs],
     },
     {

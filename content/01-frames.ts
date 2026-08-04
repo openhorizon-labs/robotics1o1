@@ -26,6 +26,7 @@ export const frames: Module = {
       ],
       practice:
         "List every [[frame]] on a robot you know, and say which one your camera data arrives in.",
+      figure: "frames",
       sources: [ref.cs223a, ref.modernRobotics],
     },
     {

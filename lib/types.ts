@@ -44,6 +44,17 @@ export type Source = {
   kind: "course" | "book" | "paper" | "video" | "code" | "docs";
 };
 
+/** One line of a derivation: a plain-English note, an expression, or both. */
+export type WorkedStep = { note?: string; math?: string };
+
+export type Worked = {
+  title: string;
+  /** What the reader should be able to do once they have followed it. */
+  goal: string;
+  steps: WorkedStep[];
+  result?: string;
+};
+
 export type Lesson = {
   slug: string;
   title: string;
@@ -53,6 +64,10 @@ export type Lesson = {
   keyIdeas: string[];
   practice: string;
   sources: Source[];
+  /** Id from the figure registry, drawn between the body and key ideas. */
+  figure?: string;
+  /** A derivation worked line by line, for lessons that state a result. */
+  worked?: Worked;
 };
 
 export type Module = {

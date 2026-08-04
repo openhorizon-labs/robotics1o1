@@ -45,6 +45,21 @@ export const kinematics: Module = {
       ],
       practice:
         "Work out where the hand of a two-joint flat arm sits at 30° and 45°.",
+      figure: "two-link",
+      worked: {
+        title: "Forward kinematics of a two-link planar arm",
+        goal: "Find the hand position (x, y) from the joint angles θ₁ and θ₂.",
+        steps: [
+          { note: "Walk out link by link. The first joint sits at the origin, so the elbow is one link length away at angle θ₁ from the x-axis." },
+          { math: "x₁ = L₁ cos θ₁\ny₁ = L₁ sin θ₁" },
+          { note: "The second angle is measured from link one, not from the ground. So the second link points at θ₁ + θ₂ in world terms. This is the step people get wrong." },
+          { math: "x = x₁ + L₂ cos(θ₁ + θ₂)\ny = y₁ + L₂ sin(θ₁ + θ₂)" },
+          { note: "Substitute and you have the closed form." },
+          { math: "x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂)\ny = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)" },
+          { note: "Check it at θ = (0°, 0°): both cosines are 1 and both sines are 0, so the arm lies straight along x at its full length L₁ + L₂. That is the answer you would draw by hand." },
+        ],
+        result: "Always solvable, always one answer, and it costs two sines and two cosines.",
+      },
       sources: [ref.cs223a, ref.cs223aVideo, ref.modernRobotics],
     },
     {
@@ -65,6 +80,20 @@ export const kinematics: Module = {
       ],
       practice:
         "Write the small Jacobian for a two-joint flat arm and find where it breaks down.",
+      worked: {
+        title: "The Jacobian of the same two-link arm",
+        goal: "Find the matrix mapping joint speeds to hand speed, and the poses where it fails.",
+        steps: [
+          { note: "Differentiate each output with respect to each joint angle. Write s₁ for sin θ₁ and s₁₂ for sin(θ₁ + θ₂), and likewise for cosine." },
+          { math: "∂x/∂θ₁ = −L₁s₁ − L₂s₁₂     ∂x/∂θ₂ = −L₂s₁₂\n∂y/∂θ₁ =  L₁c₁ + L₂c₁₂     ∂y/∂θ₂ =  L₂c₁₂" },
+          { note: "Those four partial derivatives are the Jacobian." },
+          { math: "J = ⎡ −L₁s₁ − L₂s₁₂    −L₂s₁₂ ⎤\n    ⎣  L₁c₁ + L₂c₁₂     L₂c₁₂ ⎦" },
+          { note: "The arm loses a direction wherever this matrix is not invertible, so take the determinant. Most terms cancel through the angle-difference identity." },
+          { math: "det J = L₁L₂ (s₁₂c₁ − c₁₂s₁)\n      = L₁L₂ sin(θ₁ + θ₂ − θ₁)\n      = L₁L₂ sin θ₂" },
+          { note: "The determinant depends only on θ₂. It vanishes when sin θ₂ = 0, meaning θ₂ = 0° or 180°: elbow straight out, or folded fully back." },
+        ],
+        result: "det J = L₁L₂ sin θ₂ — the arm is singular exactly when the elbow is straight or fully folded, whatever the shoulder is doing.",
+      },
       sources: [ref.cs223a, ref.modernRobotics],
     },
     {
@@ -85,6 +114,23 @@ export const kinematics: Module = {
       ],
       practice:
         "Solve a two-joint flat arm by hand and find both the elbow-up and elbow-down answers.",
+      figure: "ik-branches",
+      worked: {
+        title: "Inverse kinematics, and where the second answer comes from",
+        goal: "Recover θ₁ and θ₂ from a target (x, y), and see why there are two.",
+        steps: [
+          { note: "Square both forward-kinematics equations and add them. Every term in θ₁ collapses because sin² + cos² = 1." },
+          { math: "x² + y² = L₁² + L₂² + 2L₁L₂ cos θ₂" },
+          { note: "That leaves one equation in one unknown. Solve for the elbow angle." },
+          { math: "cos θ₂ = (x² + y² − L₁² − L₂²) / (2L₁L₂)" },
+          { note: "Here is the branch. Taking arccos gives a value in [0, π], but −θ₂ has exactly the same cosine, so both are valid solutions." },
+          { math: "θ₂ = ± arccos( (x² + y² − L₁² − L₂²) / (2L₁L₂) )" },
+          { note: "Positive is elbow-down, negative is elbow-up. Pick one, then solve the shoulder from the geometry of the triangle." },
+          { math: "θ₁ = atan2(y, x) − atan2( L₂ sin θ₂ , L₁ + L₂ cos θ₂ )" },
+          { note: "If the argument to arccos falls outside [−1, 1], the target is simply out of reach and there is no solution at all. Check that before calling arccos rather than after." },
+        ],
+        result: "Two solutions from one ± sign. Choose a branch deliberately and stay on it, or the elbow will swap sides mid-trajectory.",
+      },
       sources: [ref.cs223a, ref.modernRobotics, ref.cs287],
     },
     {
@@ -105,6 +151,7 @@ export const kinematics: Module = {
       ],
       practice:
         "Find the poses where a two-joint arm breaks down and say what motion is lost.",
+      figure: "singularity",
       sources: [ref.cs223a, ref.modernRobotics],
     },
   ],

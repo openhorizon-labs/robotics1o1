@@ -46,6 +46,25 @@ export const dynamics: Module = {
       ],
       practice:
         "Derive the [[equations of motion]] for a single pendulum both ways and confirm they match.",
+      worked: {
+        title: "Deriving the equation of motion for a pendulum",
+        goal: "Get from energy to the equation of motion, the systematic way.",
+        steps: [
+          { note: "Take a point mass m on a massless rod of length L, at angle θ from straight down. Its speed is Lθ̇, so kinetic energy is the usual ½mv²." },
+          { math: "T = ½ m L² θ̇²" },
+          { note: "Height above the lowest point gives the potential energy." },
+          { math: "V = m g L (1 − cos θ)" },
+          { note: "The Lagrangian is kinetic minus potential." },
+          { math: "𝓛 = T − V = ½ m L² θ̇² − m g L (1 − cos θ)" },
+          { note: "Apply the Euler-Lagrange equation, which is the standard crank you turn." },
+          { math: "d/dt (∂𝓛/∂θ̇) − ∂𝓛/∂θ = τ" },
+          { note: "Take each piece in turn." },
+          { math: "∂𝓛/∂θ̇ = m L² θ̇\nd/dt (∂𝓛/∂θ̇) = m L² θ̈\n∂𝓛/∂θ = − m g L sin θ" },
+          { note: "Substitute back." },
+          { math: "m L² θ̈ + m g L sin θ = τ" },
+        ],
+        result: "Compare against M(q)q̈ + C(q,q̇)q̇ + g(q) = τ. Here M = mL², gravity is mgL sin θ, and there is no Coriolis term because a single joint has nothing to couple with.",
+      },
       sources: [ref.cs223a, ref.mitUnder, ref.modernRobotics],
     },
     {
@@ -86,6 +105,7 @@ export const dynamics: Module = {
       ],
       practice:
         "Push a heavy box until it slides and feel the force drop at breakaway. That is [[stiction]].",
+      figure: "friction",
       sources: [ref.mitManip, ref.mitUnder, ref.mitForce],
     },
   ],

@@ -72,11 +72,6 @@
 
   /* Technical terms that teach themselves. Dotted underline in the annotation
      blue, matching the drawing convention for a dimension note. */
-  .term-wrap {
-    position: relative;
-    display: inline;
-  }
-
   .term {
     font: inherit;
     color: inherit;
@@ -93,14 +88,16 @@
     background-color: color-mix(in srgb, var(--color-measure) 12%, transparent);
   }
 
+  /* Fixed, so no ancestor overflow can clip it and no edge can cut it off.
+     Left/top/max-width are measured and set in JS. */
   .term-tip {
-    position: absolute;
-    bottom: calc(100% + 0.55rem);
+    position: fixed;
     left: 0;
-    z-index: 30;
+    top: 0;
+    z-index: 60;
     display: block;
     width: max-content;
-    max-width: min(20rem, 78vw);
+    max-width: 20rem;
     padding: 0.65rem 0.8rem;
     background-color: var(--color-ink);
     color: var(--color-panel);
@@ -110,6 +107,7 @@
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
+    text-align: left;
     opacity: 0;
     visibility: hidden;
     transform: translateY(3px);
@@ -119,53 +117,28 @@
       visibility 130ms;
   }
 
-  /* Small arrow pointing back down at the term. */
+  /* Arrow tracks the term horizontally even after the panel is clamped. */
   .term-tip::after {
     content: "";
     position: absolute;
-    top: 100%;
-    left: 1.1rem;
+    left: calc(var(--arrow-x, 1.1rem) - 5px);
     border: 5px solid transparent;
+  }
+
+  .term-tip[data-side="top"]::after {
+    top: 100%;
     border-top-color: var(--color-ink);
   }
 
-  .term-wrap:hover .term-tip,
-  .term:focus-visible + .term-tip,
-  .term-tip[data-pinned] {
+  .term-tip[data-side="bottom"]::after {
+    bottom: 100%;
+    border-bottom-color: var(--color-ink);
+  }
+
+  .term-tip[data-open] {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
-  }
-
-  /* Keep the tooltip on screen for terms near the right edge. */
-  @media (max-width: 40rem) {
-    .term-tip {
-      left: auto;
-      right: 0;
-    }
-    .term-tip::after {
-      left: auto;
-      right: 1.1rem;
-    }
-  }
-
-  /* Command palette. Native <dialog> supplies focus trapping and Escape. */
-  .search-dialog {
-    width: min(38rem, calc(100vw - 2rem));
-    margin: 12vh auto auto;
-    padding: 0;
-    border: 1px solid var(--color-ink);
-    background-color: var(--color-ground);
-    color: var(--color-ink);
-  }
-
-  .search-dialog::backdrop {
-    background-color: color-mix(in srgb, var(--color-ink) 45%, transparent);
-  }
-
-  .search-dialog mark {
-    background-color: color-mix(in srgb, var(--color-signal) 22%, transparent);
-    color: inherit;
   }
 
   /* Graph-paper ground, used only inside the hero viewport. */
