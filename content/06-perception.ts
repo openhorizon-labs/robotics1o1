@@ -54,7 +54,7 @@ export const perception: Module = {
       summary:
         "Finding the transform between the camera and the robot that carries it.",
       body: [
-        "A camera bolted to a robot is useless until you know exactly where it sits relative to a robot frame. That unknown transform is recovered by moving the robot to many poses while observing a fixed target, giving a set of equations of the form AX = XB — the robot's motion, the camera's observed motion, and the constant unknown between them.",
+        "A camera bolted to a robot is useless until you know exactly where it sits relative to a robot [[frame]]. That unknown transform is recovered by moving the robot to many poses while observing a fixed target, giving a set of equations of the form AX = XB — the robot's motion, the camera's observed motion, and the constant unknown between them.",
         "The quality of the result depends almost entirely on how you move. Poses that differ only in translation, or that all share a rotation axis, leave the problem under-constrained and you get a confident wrong answer. Use large, varied rotations about different axes, at least a dozen poses, and check the residual — not just whether the solver returned.",
       ],
       keyIdeas: [

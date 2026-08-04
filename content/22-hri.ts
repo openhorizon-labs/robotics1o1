@@ -46,7 +46,7 @@ export const hri: Module = {
       ],
       practice:
         "Reach for one of two adjacent objects and find the path that makes your target obvious earliest.",
-      sources: [ref.hriCourse],
+      sources: [ref.hriCourse, ref.cs287],
     },
     {
       slug: "shared-autonomy",

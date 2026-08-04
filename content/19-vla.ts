@@ -16,7 +16,7 @@ export const vla: Module = {
         "Putting a vision-language model in the control loop, and what that buys.",
       body: [
         "A vision-language-action model takes an image and a natural-language instruction and outputs robot actions. The architecture is usually a pretrained vision-language model with an action head attached, and the reason to build it that way is transfer: the internet-scale pretraining already encodes what a mug is, what “on the left” means, and what a drawer looks like half open. Robot data alone could never teach that, because nobody will ever collect internet-scale robot data.",
-        "The payoff is semantic generalization — following instructions phrased in new ways, and handling objects never seen in demonstrations. The cost is that the model is large, so inference is slow relative to a control loop, and its physical competence is bounded by the robot data it was fine-tuned on. A VLA that has never seen a deformable object does not become good at cloth because it can describe cloth.",
+        "The payoff is semantic generalization — following instructions phrased in new ways, and handling objects never seen in demonstrations. The cost is that the model is large, so inference is slow relative to a control loop, and its physical competence is bounded by the robot data it was fine-tuned on. A [[VLA]] that has never seen a deformable object does not become good at cloth because it can describe cloth.",
       ],
       keyIdeas: [
         "Image plus instruction in, robot actions out.",
@@ -26,7 +26,7 @@ export const vla: Module = {
       ],
       practice:
         "Phrase one task three different ways and consider which a task-specific policy would fail.",
-      sources: [ref.vlaSurvey, ref.robotLearningTutorial],
+      sources: [ref.vlaSurvey, ref.geminiRobotics, ref.robotLearningTutorial],
     },
     {
       slug: "vla-lineage",
@@ -46,7 +46,7 @@ export const vla: Module = {
       ],
       practice:
         "Read the abstract of one VLA paper and identify what it claims to add over the previous one.",
-      sources: [ref.vlaSurvey, ref.robotLearningTutorial, ref.lerobot],
+      sources: [ref.vlaSurvey, ref.openpi, ref.robotLearningTutorial],
     },
     {
       slug: "action-representation",
@@ -75,11 +75,11 @@ export const vla: Module = {
       summary:
         "The deployment constraint that shapes every architectural choice.",
       body: [
-        "A billion-parameter model cannot run at 1 kHz on a robot's onboard computer, and a manipulation policy that thinks at 3 Hz will be visibly hesitant. This is the practical wall VLA work keeps hitting, and the survey literature names real-time inference as a leading limitation. The standard resolution is hierarchical: the VLA runs slowly and emits action chunks or subgoals, while a fast conventional controller tracks them at full rate.",
-        "The rest is systems engineering with real consequences: quantization, distillation to a smaller action expert, caching the vision encoder across steps when the scene is slow-moving, and asynchronous execution so the robot keeps moving through the current chunk while the next is being computed. Every one of these trades accuracy or responsiveness for latency, and the right operating point depends on whether your task is contact-rich and reactive or slow and deliberate.",
+        "A billion-parameter model cannot run at 1 kHz on a robot's onboard computer, and a manipulation policy that thinks at 3 Hz will be visibly hesitant. This is the practical wall VLA work keeps hitting, and the survey literature names [[real-time|real-time]] inference as a leading limitation. The standard resolution is hierarchical: the VLA runs slowly and emits action chunks or subgoals, while a fast conventional controller tracks them at full rate.",
+        "The rest is systems engineering with real consequences: quantization, [[distillation]] to a smaller action expert, caching the vision encoder across steps when the scene is slow-moving, and asynchronous execution so the robot keeps moving through the current chunk while the next is being computed. Every one of these trades accuracy or responsiveness for latency, and the right operating point depends on whether your task is contact-rich and reactive or slow and deliberate.",
       ],
       keyIdeas: [
-        "Real-time inference is the leading practical limitation on VLA deployment.",
+        "Real-time inference is the leading practical limitation on [[VLA]] deployment.",
         "Hierarchy is the standard fix: slow policy, fast tracking controller.",
         "Quantization, distillation, and encoder caching each buy latency for accuracy.",
         "Run inference asynchronously so the robot moves while the next chunk computes.",
@@ -126,7 +126,7 @@ export const vla: Module = {
       ],
       practice:
         "Give a robot a task needing three steps and check whether it can state the order before moving.",
-      sources: [ref.geminiRobotics15, ref.pi05, ref.geminiRobotics],
+      sources: [ref.geminiRobotics15, ref.pi05, ref.pi05Blog],
     },
   ],
 };

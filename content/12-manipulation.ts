@@ -55,7 +55,7 @@ export const manipulation: Module = {
       summary:
         "Insertion, wiping, and assembly — where position control stops working entirely.",
       body: [
-        "Peg-in-hole is the canonical example and it is genuinely hard: the clearance is often smaller than your calibration error, so a position-controlled robot commanded to the nominal hole location will jam against the chamfer rather than enter. The classical solution is to stop fighting it — use compliance so contact guides the part in, either through an impedance controller or through mechanical compliance built into the wrist.",
+        "Peg-in-hole is the canonical example and it is genuinely hard: the clearance is often smaller than your calibration error, so a position-controlled robot commanded to the nominal hole location will jam against the chamfer rather than enter. The classical solution is to stop fighting it — use compliance so contact guides the part in, either through an [[impedance control|impedance controller]] or through mechanical compliance built into the wrist.",
         "The general pattern is to specify the task in terms of which directions are position-controlled and which are force-controlled. Wiping a surface is position control in the plane and force control normal to it. Insertion is force control laterally and position control along the axis. Getting this decomposition right matters more than the gains, and it is why force-torque sensing at the wrist earns its cost on assembly tasks.",
       ],
       keyIdeas: [
@@ -76,11 +76,11 @@ export const manipulation: Module = {
         "What changes when the base can move, and the errors it introduces.",
       body: [
         "Adding a mobile base multiplies reach but destroys the one thing a fixed arm gives you for free: a precisely known base frame. Wheel odometry drifts, the base settles differently on different floors, and the arm's beautifully calibrated kinematics now hang off an estimate. Precision tasks therefore either re-localize against the workpiece after arriving, or servo visually rather than trusting the base pose.",
-        "The other decision is whether base and arm are planned together or separately. Sequential — drive there, then reach — is simple and often enough. Whole-body planning treats base and arm as one redundant system, which unlocks motions neither could do alone and is what mobile manipulators in homes need, at the cost of a much larger planning problem.",
+        "The other decision is whether base and arm are planned together or separately. Sequential — drive there, then reach — is simple and often enough. Whole-body planning treats base and arm as one [[redundant]] system, which unlocks motions neither could do alone and is what mobile manipulators in homes need, at the cost of a much larger planning problem.",
       ],
       keyIdeas: [
         "A mobile base turns your exact base frame into an estimate with drift.",
-        "Re-localize against the workpiece on arrival, or servo on observations.",
+        "Re-localize against the workpiece on arrival, or [[servo on]] observations.",
         "Sequential base-then-arm is simple; whole-body planning is more capable.",
         "Base motion during manipulation adds disturbance the arm controller must reject.",
       ],

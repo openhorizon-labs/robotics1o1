@@ -36,7 +36,7 @@ export const imitation: Module = {
         "Getting a human's skill onto the robot, in a form you can learn from.",
       body: [
         "Teleoperation is the fastest way to demonstrate a task and the main source of manipulation training data. The quality of that data depends almost entirely on the interface. A leader–follower setup, where the operator moves a kinematically similar arm, gives natural in-distribution motion. A game controller gives jerky, unnatural trajectories that a policy will faithfully reproduce.",
-        "What you record matters as much as how. Log synchronized observations and actions at a fixed rate with timestamps you trust, and include failures and recoveries — a dataset of only clean successes teaches a policy nothing about getting back on track. Latency in the loop is a silent corrupter: the operator compensates for it, and that compensation is baked into every action label.",
+        "What you record matters as much as how. Log synchronized observations and actions at a fixed rate with [[real-time|real-time]] timestamps you trust, and include failures and recoveries — a dataset of only clean successes teaches a policy nothing about getting back on track. Latency in the loop is a silent corrupter: the operator compensates for it, and that compensation is baked into every action label.",
       ],
       keyIdeas: [
         "Leader–follower interfaces produce far better demonstrations than gamepads.",
