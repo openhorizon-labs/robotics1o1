@@ -25,7 +25,7 @@ import { formalMethods } from "@/content/23-formal-methods";
 import { domains } from "@/content/24-domains";
 import { deployment } from "@/content/25-deployment";
 import { researchPractice } from "@/content/26-research-practice";
-import { define } from "@/lib/glossary";
+import { define, glossary } from "@/lib/glossary";
 import {
   levels,
   type Level,
@@ -164,6 +164,22 @@ export const totalMinutes = allLessons.reduce(
   (sum, { lesson }) => sum + lesson.minutes,
   0,
 );
+
+/**
+ * Headline numbers for the footer. Computed here so pages can pass plain
+ * numbers to the client instead of importing the whole glossary and content.
+ */
+export const stats = {
+  parts: modules.length,
+  lessons: totalLessons,
+  minutes: totalMinutes,
+  terms: Object.keys(glossary).length,
+  sources: new Set(
+    allLessons.flatMap(({ lesson }) => lesson.sources.map((s) => s.url)),
+  ).size,
+};
+
+export type Stats = typeof stats;
 
 export function getLesson(slug: string) {
   const index = allLessons.findIndex((entry) => entry.lesson.slug === slug);

@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { Arm } from "@/components/arm";
+import { Footer } from "@/components/footer";
 import { Search } from "@/components/search";
 import { Wordmark } from "@/components/wordmark";
 import { useProgress } from "@/lib/progress";
+import type { Stats } from "@/lib/course";
 import type { Level } from "@/lib/types";
 
 export type OutlineLesson = {
@@ -35,12 +37,14 @@ export function CourseIndex({
   outline,
   levels,
   blurb,
+  stats,
 }: {
   outline: OutlineModule[];
   levels: LevelInfo[];
   blurb: string;
+  stats: Stats;
 }) {
-  const { completed, toggle, reset } = useProgress();
+  const { completed, toggle } = useProgress();
 
   const all = outline.flatMap((m) => m.lessons);
   const done = new Set(completed.filter((slug) => all.some((l) => l.slug === slug)));
@@ -206,6 +210,7 @@ export function CourseIndex({
 
                               <Link
                                 href={`/lessons/${lesson.slug}`}
+                                prefetch={false}
                                 className="grid flex-1 grid-cols-[2.8rem_1fr_auto] items-baseline gap-x-3 border-b border-hair py-3.5 pr-2 pl-1 transition-colors group-hover:bg-panel sm:gap-x-4"
                               >
                                 <span
@@ -239,16 +244,7 @@ export function CourseIndex({
         })}
       </main>
 
-      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-hair py-8">
-        <p className="t-legend text-muted">Progress is kept in this browser only</p>
-        <button
-          type="button"
-          onClick={reset}
-          className="t-legend border border-hair px-3 py-2 text-muted transition-colors hover:border-ink hover:text-ink"
-        >
-          Return to home position
-        </button>
-      </footer>
+      <Footer stats={stats} />
     </div>
   );
 }

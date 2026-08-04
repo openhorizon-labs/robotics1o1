@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { LessonControls } from "@/components/lesson-controls";
 import { ModuleNav } from "@/components/module-nav";
 import { Prose, plain } from "@/components/prose";
+import { Footer } from "@/components/footer";
 import { Search } from "@/components/search";
+import { LessonLd } from "@/components/structured-data";
 import { Wordmark } from "@/components/wordmark";
-import { allLessons, getLesson, levels, totalLessons } from "@/lib/course";
+import { allLessons, getLesson, levels, stats, totalLessons } from "@/lib/course";
 
 export function generateStaticParams() {
   return allLessons.map(({ lesson }) => ({ slug: lesson.slug }));
@@ -18,9 +20,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const entry = getLesson(slug);
   if (!entry) return { title: "Lesson not found — Robotics 1O1" };
+  const description = plain(entry.lesson.summary);
+  const url = `/lessons/${slug}`;
+
   return {
-    title: `${entry.lesson.title} — Robotics 1O1`,
-    description: plain(entry.lesson.summary),
+    title: entry.lesson.title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: `${entry.lesson.title} — Robotics 1O1`,
+      description,
+      section: entry.module.title,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${entry.lesson.title} — Robotics 1O1`,
+      description,
+    },
   };
 }
 
@@ -35,6 +53,14 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
 
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <LessonLd
+        title={lesson.title}
+        description={plain(lesson.summary)}
+        slug={lesson.slug}
+        minutes={lesson.minutes}
+        position={index + 1}
+        section={levels.find((l) => l.id === module.level)?.title ?? ""}
+      />
       <header className="flex items-center justify-between border-b border-hair py-4">
         <Link
           href="/"
@@ -148,6 +174,8 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
           />
         </main>
       </div>
+
+      <Footer stats={stats} />
     </div>
   );
 }

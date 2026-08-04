@@ -1,5 +1,6 @@
 import { CourseIndex, type OutlineModule } from "@/components/course-index";
-import { course, levels, modules, prereqIds } from "@/lib/course";
+import { CourseLd } from "@/components/structured-data";
+import { course, levels, modules, prereqIds, stats } from "@/lib/course";
 
 // Only the outline crosses to the client; lesson bodies stay on the server.
 // Prereq keys are resolved to display numbers here, on the server.
@@ -18,5 +19,19 @@ const outline: OutlineModule[] = modules.map((m) => ({
 }));
 
 export default function Home() {
-  return <CourseIndex outline={outline} levels={levels} blurb={course.blurb} />;
+  return (
+    <>
+      <CourseLd
+        parts={stats.parts}
+        lessons={stats.lessons}
+        minutes={stats.minutes}
+      />
+      <CourseIndex
+        outline={outline}
+        levels={levels}
+        blurb={course.blurb}
+        stats={stats}
+      />
+    </>
+  );
 }
