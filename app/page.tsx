@@ -1,6 +1,7 @@
 import { CourseIndex, type OutlineModule } from "@/components/course-index";
 import { CourseLd } from "@/components/structured-data";
 import { course, levels, modules, prereqIds, stats } from "@/lib/course";
+import { pathOutlines } from "@/lib/paths";
 
 // Only the outline crosses to the client; lesson bodies stay on the server.
 // Prereq keys are resolved to display numbers here, on the server.
@@ -31,6 +32,7 @@ export default function Home() {
         levels={levels}
         blurb={course.blurb}
         stats={stats}
+        paths={pathOutlines()}
       />
     </>
   );

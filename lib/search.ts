@@ -1,6 +1,7 @@
 import { allLessons } from "@/lib/course";
 import { glossary, key } from "@/lib/glossary";
 import { mark, plain, split } from "@/lib/markup";
+import { pathways } from "@/lib/paths";
 
 export type LessonDoc = {
   slug: string;
@@ -22,7 +23,20 @@ export type TermDoc = {
   lesson?: string;
 };
 
-export type SearchIndex = { lessons: LessonDoc[]; terms: TermDoc[] };
+export type PathDoc = {
+  slug: string;
+  title: string;
+  /** The capability line, shown under the title in results. */
+  job: string;
+  /** Blurb plus stage titles and goals, for full-text matching. */
+  text: string;
+};
+
+export type SearchIndex = {
+  lessons: LessonDoc[];
+  terms: TermDoc[];
+  paths: PathDoc[];
+};
 
 /** Built once at build time and served as a static JSON file. */
 export function buildIndex(): SearchIndex {
@@ -69,5 +83,18 @@ export function buildIndex(): SearchIndex {
         ...firstUse.get(k),
       }))
       .sort((a, b) => a.term.localeCompare(b.term)),
+    paths: pathways.map((path) => ({
+      slug: path.slug,
+      title: path.title,
+      job: path.job,
+      text: [
+        path.blurb,
+        ...path.stages.flatMap((stage) => [
+          stage.title,
+          stage.goal,
+          ...stage.steps.map((step) => `${step.title} ${step.detail}`),
+        ]),
+      ].join(" "),
+    })),
   };
 }

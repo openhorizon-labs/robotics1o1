@@ -41,8 +41,11 @@ export const metadata: Metadata = {
   publisher: site.author,
   keywords: [
     "robotics course",
+    "robotics roadmap",
     "physical AI",
     "learn robotics",
+    "robotics learning path",
+    "actuator design",
     "robot kinematics",
     "inverse kinematics",
     "robot control",

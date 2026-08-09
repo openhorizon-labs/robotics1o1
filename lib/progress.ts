@@ -76,9 +76,19 @@ export function useProgress() {
     );
   }, []);
 
+  /** Mark several entries at once — a pathway step stands for all its lessons. */
+  const setMany = useCallback((slugs: string[], done: boolean) => {
+    const next = new Set(getSnapshot());
+    for (const slug of slugs) {
+      if (done) next.add(slug);
+      else next.delete(slug);
+    }
+    write([...next]);
+  }, []);
+
   const reset = useCallback(() => {
     write([]);
   }, []);
 
-  return { completed, toggle, reset };
+  return { completed, toggle, setMany, reset };
 }

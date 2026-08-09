@@ -87,3 +87,50 @@ export type NumberedModule = Omit<Module, "lessons"> & {
   id: string;
   lessons: NumberedLesson[];
 };
+
+/**
+ * A pathway is a guided route to one concrete capability — build an actuator,
+ * make a robot walk — drawn through the same lessons the curriculum holds,
+ * plus the hands-on work a reading list cannot cover.
+ */
+export type PathStep = {
+  /** Stable id, unique within its pathway. Build-step progress is stored
+      against it, so renaming one resets that checkbox. */
+  id: string;
+  title: string;
+  /** Why this step is on the route, not what it teaches — the lessons do that. */
+  detail: string;
+  /** Learn steps complete when their lessons do. Build steps are checked off
+      by hand, because only the reader knows when the hardware works. */
+  kind: "learn" | "build";
+  /** Lesson slugs that carry this step. Required for learn steps. */
+  lessons?: string[];
+  /** External material, for work this site does not host. */
+  sources?: Source[];
+};
+
+export type PathStage = {
+  title: string;
+  /** What the reader can do once the stage is behind them. */
+  goal: string;
+  steps: PathStep[];
+};
+
+export type Pathway = {
+  slug: string;
+  title: string;
+  /** The capability, in a few words. Parallel to Module.job. */
+  job: string;
+  blurb: string;
+  stages: PathStage[];
+};
+
+/** Pathways with display codes derived from position, like modules. */
+export type NumberedPathStep = PathStep & { code: string };
+export type NumberedPathStage = Omit<PathStage, "steps"> & {
+  id: string;
+  steps: NumberedPathStep[];
+};
+export type NumberedPathway = Omit<Pathway, "stages"> & {
+  stages: NumberedPathStage[];
+};

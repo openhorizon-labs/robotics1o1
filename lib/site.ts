@@ -22,7 +22,7 @@ export const site = {
   name: "Robotics 1O1",
   title: "Robotics 1O1 — robotics and physical AI from first principles",
   description:
-    "A free course covering robotics and physical AI end to end: 126 lessons across 27 parts, from linear algebra and kinematics to vision-language-action models on real hardware. Built from Stanford, MIT and Berkeley syllabi, with every lesson linked to its primary source.",
+    "A free course and roadmap for robotics and physical AI: 126 lessons across 27 parts, plus guided pathways — build an actuator, build an arm, make robots walk, run a VLA on real hardware. Built from Stanford, MIT and Berkeley syllabi, with every lesson linked to its primary source.",
   author: "Saidev Dhal",
   authorUrl: "https://ref.saidev.codes/x",
   repo: "https://github.com/openhorizon-labs/robotics1o1",

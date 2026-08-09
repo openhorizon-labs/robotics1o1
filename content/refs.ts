@@ -353,4 +353,117 @@ export const ref = {
     url: "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
     kind: "paper",
   },
+
+  // Hands-on references the pathways build against. Lessons cite courses and
+  // papers; build steps cite the tools and designs you actually put on a bench.
+  katzActuator: {
+    label: "A Low Cost Modular Actuator for Dynamic Robots — Katz (MIT thesis)",
+    url: "https://dspace.mit.edu/handle/1721.1/118671",
+    kind: "paper",
+  },
+  simpleFoc: {
+    label: "SimpleFOC — open-source field-oriented control library",
+    url: "https://simplefoc.com/",
+    kind: "code",
+  },
+  odrive: {
+    label: "ODrive — brushless servo drive documentation",
+    url: "https://docs.odriverobotics.com/",
+    kind: "docs",
+  },
+  moteus: {
+    label: "mjbots moteus — open brushless servo controller",
+    url: "https://github.com/mjbots/moteus",
+    kind: "code",
+  },
+  so101: {
+    label: "SO-101 — LeRobot's open-source arm, build guide",
+    url: "https://huggingface.co/docs/lerobot/so101",
+    kind: "docs",
+  },
+  freecad: {
+    label: "FreeCAD — open-source parametric CAD",
+    url: "https://www.freecad.org/",
+    kind: "docs",
+  },
+  ros2: {
+    label: "ROS 2 documentation",
+    url: "https://docs.ros.org/",
+    kind: "docs",
+  },
+  nav2: {
+    label: "Nav2 — the ROS 2 navigation stack",
+    url: "https://docs.nav2.org/",
+    kind: "docs",
+  },
+  slamToolbox: {
+    label: "slam_toolbox — 2D SLAM for ROS 2",
+    url: "https://github.com/SteveMacenski/slam_toolbox",
+    kind: "code",
+  },
+  probRobotics: {
+    label: "Probabilistic Robotics — Thrun, Burgard & Fox",
+    url: "https://mitpress.mit.edu/9780262201629/probabilistic-robotics/",
+    kind: "book",
+  },
+  orbSlam3: {
+    label: "ORB-SLAM3 — visual, visual-inertial and multi-map SLAM",
+    url: "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+    kind: "code",
+  },
+  opencvCalib: {
+    label: "OpenCV — camera calibration tutorial",
+    url: "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+    kind: "docs",
+  },
+  colmap: {
+    label: "COLMAP — structure-from-motion and multi-view stereo",
+    url: "https://colmap.github.io/",
+    kind: "docs",
+  },
+  nerfstudio: {
+    label: "Nerfstudio — train and view neural scene representations",
+    url: "https://docs.nerf.studio/",
+    kind: "docs",
+  },
+  mujoco: {
+    label: "MuJoCo — physics simulator documentation",
+    url: "https://mujoco.readthedocs.io/",
+    kind: "docs",
+  },
+  isaacLab: {
+    label: "NVIDIA Isaac Lab — GPU-parallel robot learning framework",
+    url: "https://isaac-sim.github.io/IsaacLab/",
+    kind: "docs",
+  },
+  drake: {
+    label: "Drake — model-based design for robotics (Toyota Research Institute)",
+    url: "https://drake.mit.edu/",
+    kind: "docs",
+  },
+  walkInMinutes: {
+    label: "Learning to Walk in Minutes Using Massively Parallel Deep RL",
+    url: "https://arxiv.org/abs/2109.11978",
+    kind: "paper",
+  },
+  gymnasium: {
+    label: "Gymnasium — standard API for reinforcement learning environments",
+    url: "https://gymnasium.farama.org/",
+    kind: "docs",
+  },
+  spinningUp: {
+    label: "Spinning Up in Deep RL — OpenAI",
+    url: "https://spinningup.openai.com/",
+    kind: "course",
+  },
+  cleanRl: {
+    label: "CleanRL — single-file reference implementations of RL algorithms",
+    url: "https://github.com/vwxyzjn/cleanrl",
+    kind: "code",
+  },
+  aloha: {
+    label: "ALOHA — Learning Fine-Grained Bimanual Manipulation (ACT)",
+    url: "https://tonyzhaozh.github.io/aloha/",
+    kind: "paper",
+  },
 } satisfies Record<string, Source>;

@@ -82,7 +82,7 @@ export function Search() {
       if (!slug) return;
       setOpen(false);
       setQuery("");
-      router.push(`/lessons/${slug}`);
+      router.push(hit.kind === "path" ? `/paths/${slug}` : `/lessons/${slug}`);
     },
     [router],
   );
@@ -137,7 +137,7 @@ export function Search() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Search lessons and terms…"
+            placeholder="Search lessons, terms, and pathways…"
             className="w-full bg-transparent text-[1.05rem] outline-none placeholder:text-hair"
             aria-controls="search-results"
           />
@@ -176,6 +176,36 @@ export function Search() {
             {hits.map((hit, i) => {
               const selected = i === active;
               const tokens = tokenize(query);
+
+              if (hit.kind === "path") {
+                return (
+                  <li key={`p-${hit.doc.slug}`} onMouseEnter={() => setActive(i)}>
+                    <button
+                      type="button"
+                      onClick={() => go(hit)}
+                      className={`block w-full border-b border-hair px-4 py-3 text-left ${
+                        selected ? "bg-panel" : ""
+                      }`}
+                    >
+                      <p className="t-legend flex gap-2 text-hair">
+                        <span className="text-signal-deep">Pathway</span>
+                      </p>
+                      <p className="mt-1 text-[0.95rem] text-ink">
+                        {highlight(hit.doc.title, tokens).map((part, j) =>
+                          tokens.includes(part.toLowerCase()) ? (
+                            <mark key={j}>{part}</mark>
+                          ) : (
+                            part
+                          ),
+                        )}
+                      </p>
+                      <p className="mt-1 text-[0.85rem] leading-relaxed text-muted">
+                        {hit.doc.job}
+                      </p>
+                    </button>
+                  </li>
+                );
+              }
 
               if (hit.kind === "term") {
                 return (

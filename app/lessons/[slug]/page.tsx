@@ -10,6 +10,7 @@ import { Search } from "@/components/search";
 import { LessonLd } from "@/components/structured-data";
 import { Wordmark } from "@/components/wordmark";
 import { allLessons, getLesson, levels, stats, totalLessons } from "@/lib/course";
+import { pathwaysForLesson } from "@/lib/paths";
 
 export function generateStaticParams() {
   return allLessons.map(({ lesson }) => ({ slug: lesson.slug }));
@@ -51,6 +52,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
   const { lesson, module, index, prev, next } = entry;
   const sibling = (e: typeof prev) =>
     e ? { slug: e.lesson.slug, code: e.lesson.code, title: e.lesson.title } : null;
+  const onPaths = pathwaysForLesson(lesson.slug);
 
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
@@ -92,6 +94,30 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
             }))}
             current={lesson.slug}
           />
+
+          {onPaths.length > 0 && (
+            <div className="mt-8 border-t border-hair pt-5">
+              <p className="t-legend text-muted">On the pathways</p>
+              <ul className="mt-3">
+                {onPaths.map((path) => (
+                  <li key={path.slug}>
+                    <Link
+                      href={`/paths/${path.slug}`}
+                      className="group flex items-baseline gap-2 py-1.5 text-sm text-muted transition-colors hover:text-signal-deep"
+                    >
+                      {path.title}
+                      <span
+                        aria-hidden
+                        className="t-data ml-auto text-xs text-hair group-hover:text-signal-deep"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
 
         <main className="min-w-0">

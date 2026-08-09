@@ -1,8 +1,9 @@
-import type { LessonDoc, SearchIndex, TermDoc } from "@/lib/search";
+import type { LessonDoc, PathDoc, SearchIndex, TermDoc } from "@/lib/search";
 
 export type Hit =
   | { kind: "lesson"; score: number; doc: LessonDoc; snippet: string }
-  | { kind: "term"; score: number; doc: TermDoc };
+  | { kind: "term"; score: number; doc: TermDoc }
+  | { kind: "path"; score: number; doc: PathDoc };
 
 const MAX_RESULTS = 12;
 
@@ -90,6 +91,23 @@ export function search(index: SearchIndex, raw: string): Hit[] {
   if (!tokens.length) return [];
 
   const hits: Hit[] = [];
+
+  // Older cached indexes predate pathways; treat a missing section as empty.
+  for (const doc of index.paths ?? []) {
+    const title = doc.title.toLowerCase();
+    const job = doc.job.toLowerCase();
+    const text = doc.text.toLowerCase();
+    if (!tokens.every((t) => title.includes(t) || job.includes(t) || text.includes(t)))
+      continue;
+    const s = score(query, tokens, {
+      name: doc.title,
+      summary: doc.job,
+      body: doc.text,
+    });
+    // A route is the best answer to a "how do I get into X" query, so a name
+    // or job match ranks with terms; a body-only match stays modest.
+    hits.push({ kind: "path", score: s + TERM_BONUS / 2, doc });
+  }
 
   for (const doc of index.terms) {
     const term = doc.term.toLowerCase();

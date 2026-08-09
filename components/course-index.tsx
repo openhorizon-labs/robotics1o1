@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { Arm } from "@/components/arm";
 import { Footer } from "@/components/footer";
+import { PathsBand } from "@/components/path-cards";
 import { Search } from "@/components/search";
 import { Wordmark } from "@/components/wordmark";
 import { useProgress } from "@/lib/progress";
 import type { Stats } from "@/lib/course";
+import type { PathOutline } from "@/lib/paths";
 import type { Level } from "@/lib/types";
 
 export type OutlineLesson = {
@@ -38,11 +40,13 @@ export function CourseIndex({
   levels,
   blurb,
   stats,
+  paths,
 }: {
   outline: OutlineModule[];
   levels: LevelInfo[];
   blurb: string;
   stats: Stats;
+  paths: PathOutline[];
 }) {
   const { completed, toggle } = useProgress();
 
@@ -58,6 +62,12 @@ export function CourseIndex({
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-hair bg-ground py-4">
         <Wordmark className="text-base" />
         <div className="flex items-center gap-4">
+          <Link
+            href="/paths"
+            className="t-legend hidden text-muted transition-colors hover:text-ink sm:inline"
+          >
+            Pathways
+          </Link>
           <Search />
           <p className="t-data text-xs text-muted" aria-live="polite">
           <span className="text-ink">{String(done.size).padStart(2, "0")}</span>
@@ -87,13 +97,22 @@ export function CourseIndex({
           </p>
 
           {next && (
-            <Link
-              href={`/lessons/${next.slug}`}
-              className="mt-8 inline-flex items-baseline gap-3 border border-ink bg-ink px-5 py-3 text-sm font-medium text-panel transition-colors hover:border-signal hover:bg-signal"
-            >
-              <span className="t-data text-xs opacity-70">{next.code}</span>
-              {done.size === 0 ? "Start the course" : "Continue"}
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href={`/lessons/${next.slug}`}
+                className="inline-flex items-baseline gap-3 border border-ink bg-ink px-5 py-3 text-sm font-medium text-panel transition-colors hover:border-signal hover:bg-signal"
+              >
+                <span className="t-data text-xs opacity-70">{next.code}</span>
+                {done.size === 0 ? "Start the course" : "Continue"}
+              </Link>
+              <Link
+                href="/paths"
+                className="inline-flex items-baseline gap-2 border border-hair px-5 py-3 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink"
+              >
+                Or pick a pathway
+                <span aria-hidden className="t-data text-xs">→</span>
+              </Link>
+            </div>
           )}
         </div>
 
@@ -105,6 +124,8 @@ export function CourseIndex({
           </p>
         </div>
       </section>
+
+      <PathsBand outlines={paths} />
 
       <main className="py-14">
         {levels.map((level) => {
