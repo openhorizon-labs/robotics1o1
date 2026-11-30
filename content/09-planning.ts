@@ -16,7 +16,7 @@ export const planning: Module = {
         "The discrete case, which is where planning intuition should start.",
       body: [
         "Before [[configuration-space|configuration spaces]] and samplers, get the discrete case solid. Dijkstra expands the cheapest-so-far node until it reaches the goal, and is guaranteed to find the shortest path. A* adds a heuristic estimate of remaining cost, which focuses the search toward the goal and can cut the explored set enormously without giving up optimality — provided the heuristic never overestimates.",
-        "That admissibility condition is the whole contract. Straight-line distance is admissible for a robot that moves in straight lines, and inadmissible the moment you add obstacles it must go around, or a robot that cannot turn in place. Inflate a heuristic beyond admissible and you get faster searches and paths that are no longer optimal — often a fine trade, but make it knowingly.",
+        "That admissibility condition is the whole contract. Straight-line distance stays admissible even with obstacles or a robot that cannot turn in place, because those only make the true path longer; it just becomes less informative. A heuristic turns inadmissible when it can overestimate, for example Manhattan distance for a robot that may move diagonally. Inflate a heuristic beyond admissible and you get faster searches and paths that are no longer optimal — often a fine trade, but make it knowingly.",
       ],
       keyIdeas: [
         "Dijkstra: uniform expansion, optimal, no heuristic needed.",
@@ -75,7 +75,7 @@ export const planning: Module = {
         "Turning a geometric path into motion a real machine can execute.",
       body: [
         "A path is a sequence of configurations with no time attached. A trajectory adds time, and the moment you do that you inherit the machine's limits: maximum joint velocity, acceleration, and often jerk. Time parameterization walks the path and assigns the fastest timing that never violates any of them.",
-        "Smoothness matters mechanically, not aesthetically. Discontinuous acceleration excites structural resonance, and you hear it as a bang and see it as tracking error. Splines, or [[trapezoidal-profile|trapezoidal profiles]] with blended corners, keep acceleration bounded and continuous. Jerk-limited profiles go further and are worth it on stiff, fast arms.",
+        "Smoothness matters mechanically, not aesthetically. Discontinuous acceleration excites structural resonance, and you hear it as a bang and see it as tracking error. A plain [[trapezoidal-profile|trapezoidal profile]] bounds acceleration but switches it abruptly at each corner. Splines, or trapezoids with blended corners, keep it bounded and continuous. Jerk-limited profiles go further and are worth it on stiff, fast arms.",
       ],
       keyIdeas: [
         "Path is geometry. Trajectory is geometry plus time.",

@@ -9,6 +9,7 @@ import { robotLearningPath } from "@/content/paths/robot-learning";
 import { physicalAi } from "@/content/paths/physical-ai";
 import { deploySafely } from "@/content/paths/deploy-safely";
 import { allLessons } from "@/lib/course";
+import { assertExplained } from "@/lib/notation";
 import type { NumberedPathway, Pathway } from "@/lib/types";
 
 /**
@@ -50,6 +51,7 @@ function validate(list: Pathway[]) {
     if (!path.stages.length) {
       throw new Error(`Pathway "${path.slug}" has no stages`);
     }
+    assertExplained(`Pathway "${path.slug}"`, JSON.stringify(path));
 
     const seenSteps = new Set<string>();
     for (const stage of path.stages) {

@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Wordmark } from "@/components/wordmark";
 import type { Stats } from "@/lib/course";
 import { site } from "@/lib/site";
-import { useProgress } from "@/lib/progress";
+import { useLearner } from "@/lib/progress";
 
 function duration(minutes: number) {
   const h = Math.floor(minutes / 60);
@@ -11,7 +12,13 @@ function duration(minutes: number) {
 }
 
 export function Footer({ stats }: { stats: Stats }) {
-  const { completed, reset } = useProgress();
+  const { lessons } = useLearner();
+  // Lessons only. Build steps live apart, and a slug from a since-renamed
+  // lesson cannot push the count past the real total.
+  const doneLessons = Math.min(
+    Object.values(lessons).filter((rec) => rec.done !== undefined).length,
+    stats.lessons,
+  );
 
   return (
     <footer className="border-t-2 border-ink pt-8 pb-14">
@@ -38,14 +45,13 @@ export function Footer({ stats }: { stats: Stats }) {
           </p>
         </div>
 
-        <div className="sm:justify-self-end sm:text-right">
+        <div className="sm:justify-self-end sm:text-right print:hidden">
           <h2 className="t-legend text-muted">Your progress</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            {completed.length > 0 ? (
+            {doneLessons > 0 ? (
               <>
-                <span className="t-data text-ink">{completed.length}</span> of{" "}
-                <span className="t-data">{stats.lessons}</span> lessons marked
-                complete.
+                <span className="t-data text-ink">{doneLessons}</span> of{" "}
+                <span className="t-data">{stats.lessons}</span> lessons complete.
               </>
             ) : (
               <>Nothing marked complete yet.</>
@@ -53,13 +59,12 @@ export function Footer({ stats }: { stats: Stats }) {
             <br />
             Kept in this browser only. Nothing is uploaded.
           </p>
-          <button
-            type="button"
-            onClick={reset}
-            className="t-legend mt-4 border border-hair px-3 py-2 text-muted transition-colors hover:border-ink hover:text-ink"
+          <Link
+            href="/learn"
+            className="t-legend mt-4 inline-block border border-hair px-3 py-2 text-muted transition-colors hover:border-ink hover:text-ink"
           >
-            Return to home position
-          </button>
+            My learning →
+          </Link>
         </div>
       </div>
 

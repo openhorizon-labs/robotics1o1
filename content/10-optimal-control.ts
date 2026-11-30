@@ -15,7 +15,7 @@ export const optimalControl: Module = {
       summary:
         "The idea that connects optimal control to reinforcement learning.",
       body: [
-        "Ask not “what should I do now” but “what is this state worth.” The [[value function]] assigns to every state the total future cost of behaving optimally from there, and once you have it the optimal action is simply the one that steps to the best-valued neighbour. Bellman's equation defines it recursively: the value of a state is the immediate cost plus the value of where you land.",
+        "Ask not “what should I do now” but “what is this state worth.” The [[value function]] assigns to every state the total future cost of behaving optimally from there, and once you have it the optimal action is simply the one with the lowest step cost plus value of where it lands. Bellman's equation defines it recursively: the value of a state is the immediate cost plus the value of where you land.",
         "For small discrete problems you can solve this exactly by value iteration, sweeping until the values stop changing. For continuous, high-dimensional robots you cannot — the table has a cell per state and the state space is enormous. Everything that follows in this part and in reinforcement learning is a strategy for approximating this same object: [[LQR]] solves it exactly for a special case, [[MPC]] recomputes it locally, and deep RL learns it from samples.",
       ],
       keyIdeas: [
@@ -56,7 +56,7 @@ export const optimalControl: Module = {
         "Re-solving a short-horizon optimization every cycle, so constraints are handled honestly.",
       body: [
         "[[MPC]] optimizes a trajectory over a short horizon, executes only the first control, then throws the rest away and re-solves from the new state. The recomputation is the point: it turns an open-loop plan into feedback, and it lets the controller anticipate — braking before a limit rather than after violating it.",
-        "Its real advantage over [[LQR]] is constraints. Joint limits, torque saturation, obstacle boundaries, and contact conditions enter the optimization directly rather than being clipped afterwards. The price is computation: you are solving an optimization problem inside the control loop, so horizon length, model fidelity, and solver warm-starting are all engineering decisions with hard deadlines attached. It is the dominant approach in modern legged locomotion for exactly this reason.",
+        "Its real advantage over [[LQR]] is constraints. Joint limits, torque saturation, obstacle boundaries, and contact conditions enter the optimization directly rather than being clipped afterwards. The price is computation: you are solving an optimization problem inside the control loop, so horizon length, model fidelity, and solver warm-starting are all engineering decisions with hard deadlines attached. That is why it became the workhorse of model-based legged locomotion, now often alongside learned policies.",
       ],
       keyIdeas: [
         "Optimize over a horizon, apply the first action, re-solve next cycle.",

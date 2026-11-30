@@ -25,7 +25,7 @@ export const nonlinearControl: Module = {
         "Failing to find a Lyapunov function proves nothing. Absence is not instability.",
       ],
       practice:
-        "Write total energy for a damped pendulum and show it decreases whenever it moves.",
+        "Write total energy for a damped pendulum and show it never increases. Where does it stop decreasing, and why does the pendulum still settle?",
       sources: [ref.mitLyapunov, ref.mitUnder, ref.mitUnderOcw],
     },
     {
@@ -75,7 +75,7 @@ export const nonlinearControl: Module = {
       summary:
         "Two answers to not knowing your model: assume the worst, or learn it online.",
       body: [
-        "Robust control assumes the true system lies somewhere in a bounded set around your model and designs one fixed controller that works for every member of that set. The guarantee is strong and the price is conservatism — you get performance appropriate to the worst plausible plant, not the actual one. [[Sliding-mode]] control is the aggressive version, forcing the state onto a surface and holding it there with a discontinuous term that rejects any bounded disturbance, at the cost of chattering that is hard on real actuators.",
+        "Robust control assumes the true system lies somewhere in a bounded set around your model and designs one fixed controller that works for every member of that set. The guarantee is strong and the price is conservatism — you get performance appropriate to the worst plausible plant, not the actual one. [[Sliding-mode]] control is the aggressive version, forcing the state onto a surface and holding it there with a discontinuous term that rejects any disturbance acting through the control channel up to the bound it was designed for, at the cost of chattering that is hard on real actuators.",
         "[[Adaptive control]] instead estimates the uncertain parameters while running and updates the controller as they converge. It can outperform robust design because it eventually knows the true plant, and its hazard is that adaptation is itself a feedback loop that can go unstable — parameters drift under insufficient excitation, and unmodelled dynamics can be absorbed into the wrong parameter. The two approaches are complementary: robust for what you cannot measure, adaptive for what you can identify.",
       ],
       keyIdeas: [

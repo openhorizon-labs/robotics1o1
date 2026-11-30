@@ -15,7 +15,7 @@ export const actuation: Module = {
       summary:
         "What actually produces torque, and what the gearbox trades away to get it.",
       body: [
-        "A [[brushless motor]] makes modest torque at high speed. A gearbox trades that speed for torque by its ratio, and it is the single most consequential mechanical choice in an arm. High ratios buy strength and holding torque cheaply; they also multiply [[reflected inertia]] by the square of the ratio and add friction and backlash.",
+        "A [[brushless motor]] makes modest torque at high speed. A gearbox trades that speed for torque by its ratio, and it is the single most consequential mechanical choice in an arm. High ratios buy strength and holding torque cheaply; they also multiply [[reflected inertia]] by the square of the ratio and add friction, and most gear types add backlash.",
         "Backdrivability is what you give up. A 100:1 [[harmonic drive]] means an external force at the tool barely turns the motor, so the arm cannot feel what it touches and cannot yield safely. [[Quasi-direct-drive]] designs use low ratios and larger motors to stay [[backdrivable]], which is why they dominate robots meant to work near people or to learn contact-rich tasks.",
       ],
       keyIdeas: [
@@ -96,7 +96,7 @@ export const actuation: Module = {
       summary:
         "CAN, [[real-time|real-time]] loops, and why your control rate keeps quietly dropping.",
       body: [
-        "Most arm joints hang off a [[CAN bus]]: a small, robust, deterministic broadcast network with 8-byte frames and hard bandwidth limits. Every joint you add costs bus time. At 1 Mbit/s a handful of joints run comfortably at 1 kHz; push past that and frames queue, latency grows, and the control loop starts missing deadlines in a way that looks exactly like a tuning problem.",
+        "Most arm joints hang off a [[CAN bus]]: a small, robust, deterministic broadcast network with 8-byte frames and hard bandwidth limits. Every joint you add costs bus time. At 1 Mbit/s each joint at 1 kHz takes about a fifth of the bus, so three or four joints fill it; push past that and frames queue, latency grows, and the control loop starts missing deadlines in a way that looks exactly like a tuning problem.",
         "The loop must also be real-time on the host. A control thread that occasionally waits on garbage collection, a log write, or an interpreter lock produces [[jitter]] that the controller feels as noise. Keep the hot loop preemptible and non-allocating, and push everything else — logging, planning, perception — off it.",
       ],
       keyIdeas: [
@@ -111,16 +111,20 @@ export const actuation: Module = {
         title: "Will the CAN bus carry your control loop?",
         goal: "Check bus load before blaming your gains for bad tracking.",
         steps: [
-          { note: "A CAN frame carrying eight data bytes costs roughly 110 bits once identifier, checksum and bit stuffing are counted." },
-          { math: "bits per frame ≈ 110" },
+          { note: "A CAN frame carrying eight data bytes costs roughly 110 bits once identifier, checksum and framing are counted. Worst-case bit stuffing adds up to 24 more, so this is the optimistic case." },
+          { math: String.raw`\text{bits per frame} \approx 110` },
           { note: "Each joint needs a command out and a state reply back: two frames per joint per cycle." },
-          { math: "frames per cycle = 7 joints × 2 = 14" },
+          { math: String.raw`\text{frames per cycle} = 7 \text{ joints} \times 2 = 14` },
           { note: "At a 1 kHz control rate that is 14 000 frames every second." },
-          { math: "bits/s = 14 000 × 110 = 1.54 Mbit/s" },
+          { math: String.raw`\text{bits/s} = 14\,000 \times 110 = 1.54 \text{ Mbit/s}` },
           { note: "Compare against a 1 Mbit/s bus." },
-          { math: "load = 1.54 / 1.00 = 154%" },
+          { math: String.raw`\text{load} = \frac{1.54}{1.00} = 154\%` },
         ],
         result: "Over capacity before any other traffic. Frames queue, latency drifts, and the loop misses deadlines — which on a scope looks exactly like a badly tuned controller. The fixes are a faster bus, fewer frames per joint, or a lower rate. Retuning is not one of them.",
+        symbols: [
+          { tex: String.raw`\text{bits/s, Mbit/s}`, say: "bits per second, megabits per second", means: "How many bits cross the bus each second. One megabit is a million bits." },
+          { tex: String.raw`\text{kHz}`, say: "kilohertz", means: "A thousand times per second. A 1 kHz loop runs 1000 times a second." },
+        ],
       },
       sources: [ref.penn, ref.lerobot],
     },

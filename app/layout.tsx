@@ -13,7 +13,7 @@ const archivo = Archivo({
 });
 
 const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "greek"],
   weight: ["400", "500", "600"],
   variable: "--font-plex-sans",
   display: "swap",

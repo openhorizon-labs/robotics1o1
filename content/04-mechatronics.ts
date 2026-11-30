@@ -16,7 +16,7 @@ export const mechatronics: Module = {
         "Stiffness, [[backlash]], and the accuracy your control loop can never recover.",
       body: [
         "Control can correct for what it can measure. It cannot correct for compliance between the [[encoder]] and the tool, because the deflection happens downstream of the measurement. That is why structural stiffness sets a ceiling on achievable accuracy that no amount of gain tuning will lift, and why a robot's first resonant frequency effectively caps its control bandwidth — push the loop faster than roughly a third of that and you excite the structure rather than command it.",
-        "Tolerance stack-up is the other quiet limit. Every joint, bearing, and mounting face contributes error, and they accumulate along the chain, which is why a machine with excellent [[repeatability]] can still have poor absolute accuracy. Repeatability is about returning to the same place; accuracy is about that place being the commanded one. Calibration recovers much of the accuracy gap; nothing recovers backlash, which makes error depend on the direction of approach.",
+        "Tolerance stack-up is the other quiet limit. Every joint, bearing, and mounting face contributes error, and they accumulate along the chain, which is why a machine with excellent [[repeatability]] can still have poor absolute accuracy. Repeatability is about returning to the same place; accuracy is about that place being the commanded one. Calibration recovers much of the accuracy gap; calibration cannot remove backlash, which makes error depend on the direction of approach.",
       ],
       keyIdeas: [
         "Compliance downstream of the encoder is invisible to the controller.",
@@ -36,7 +36,7 @@ export const mechatronics: Module = {
         "What sits between your torque command and the magnetic field that produces it.",
       body: [
         "A torque command does not reach the motor; it reaches a driver that must produce the right currents in the right windings at the right rotor angle. For a [[brushless motor]] that means [[commutation]], and [[field-oriented control]] is the standard method: transform the three phase currents into a rotating frame where one component produces torque and the other does not, then regulate each with its own loop. Torque control is therefore current control, and it is only as good as your rotor-angle measurement.",
-        "The power path imposes its own limits. Bus voltage caps achievable speed because [[back-EMF]] grows with it; current limits cap torque; and both are bounded by thermal capacity rather than by anything electrical, so a motor can deliver far more torque for a second than it can for a minute. Regeneration is the case people forget — a decelerating arm pumps energy back into the bus, and without somewhere for it to go the voltage rises until something protests.",
+        "The power path imposes its own limits. Bus voltage caps achievable speed because [[back-EMF]] grows with it; current limits cap torque; and sustained torque is bounded by heat rather than by anything electrical, so a motor can deliver far more torque for a second than it can for a minute. Regeneration is the case people forget — a decelerating arm pumps energy back into the bus, and without somewhere for it to go the voltage rises until something protests.",
       ],
       keyIdeas: [
         "Torque control is current control; [[field-oriented-control|field-oriented control]] is the standard method.",

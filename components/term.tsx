@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Typeset } from "@/components/typeset";
 
 /**
  * A technical term that teaches itself.
@@ -121,7 +122,7 @@ export function Term({
         className="term-tip"
         data-open={shown ? "true" : undefined}
       >
-        {definition}
+        <Typeset text={definition} />
       </span>
     </>
   );

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PathCards } from "@/components/path-cards";
 import { Footer } from "@/components/footer";
-import { Search } from "@/components/search";
+import { SiteHeader } from "@/components/site-header";
 import { PathListLd } from "@/components/structured-data";
-import { Wordmark } from "@/components/wordmark";
 import { stats } from "@/lib/course";
 import { pathOutlines, pathways } from "@/lib/paths";
 
@@ -36,16 +35,7 @@ export default function PathsPage() {
       <PathListLd
         paths={pathways.map((p) => ({ slug: p.slug, title: p.title }))}
       />
-      <header className="flex items-center justify-between border-b border-hair py-4">
-        <Link
-          href="/"
-          className="flex items-baseline gap-3 transition-colors hover:text-signal-deep"
-        >
-          <span className="t-data text-xs text-muted">←</span>
-          <Wordmark className="text-base" />
-        </Link>
-        <Search />
-      </header>
+      <SiteHeader />
 
       <section className="border-b border-hair py-14 lg:py-16">
         <p className="t-legend text-muted">

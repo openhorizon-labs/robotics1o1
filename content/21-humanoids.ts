@@ -55,7 +55,7 @@ export const humanoids: Module = {
       summary:
         "One model, many robots, many tasks — the current organizing ambition.",
       body: [
-        "The generalist thesis is that a single large model pretrained across many robots, tasks, and data sources will outperform per-task policies once fine-tuned, exactly as happened in language and vision. NVIDIA's Isaac GR00T is the most prominent open effort aimed at humanoids specifically, released with a pretrained [[foundation model]] plus the simulation and data-generation tooling to adapt it — a recognition that the model alone is not the product.",
+        "The generalist thesis is that a single large model pretrained across many robots, tasks, and data sources will outperform per-task policies once fine-tuned, exactly as happened in language and vision. NVIDIA's Isaac GR00T is a prominent open effort aimed at humanoids specifically, released with a pretrained [[foundation model]] plus the simulation and data-generation tooling to adapt it — a recognition that the model alone is not the product.",
         "What makes this plausible is that robot pretraining data can be pooled from sources that need not match your robot: teleoperation on other platforms, human video, and simulation. What makes it hard is that actions do not transfer the way perception does — the same intent maps to different joint commands on different bodies. Progress therefore depends heavily on shared action representations and adapters, which is where much of the current engineering effort sits.",
       ],
       keyIdeas: [
@@ -79,7 +79,7 @@ export const humanoids: Module = {
         "Human video is the largest pool and the hardest to use, because it has no action labels — you see the hand move but never the commanded torque. Approaches recover proxy actions by tracking hand pose and retargeting to the robot's gripper, which works for coarse motion and breaks down exactly where dexterity lives, at the fingertips. Treat [[cross-embodiment]] data as pretraining that buys you priors and coverage, then earn the last mile with real demonstrations on your own machine.",
       ],
       keyIdeas: [
-        "End-effector deltas transfer across bodies; joint commands do not.",
+        "End-effector deltas transfer across bodies far better than joint commands.",
         "Human video is abundant but has no action labels.",
         "Hand-pose retargeting recovers coarse actions and fails at fine dexterity.",
         "Use foreign data for priors and coverage; fine-tune on your own robot.",

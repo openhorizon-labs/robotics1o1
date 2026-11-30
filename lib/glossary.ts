@@ -64,7 +64,7 @@ const entries: Record<string, string> = {
   "symplectic-integrator":
     "A simulation stepping method built to conserve energy properly, so simulated swinging things do not gain amplitude out of nowhere.",
   "stiff":
-    "A system that mixes very fast and very slow motion together. Stiff systems force tiny simulation steps, and contact makes robots stiff.",
+    "A system that mixes very fast and very slow motion together. Stiff systems force explicit simulators into tiny steps, and contact makes robots stiff.",
   "linearization":
     "Replacing curved behaviour with a straight-line approximation that is accurate near one operating point and gets worse as you move away from it.",
   "lie-group":
@@ -334,7 +334,7 @@ const entries: Record<string, string> = {
   "shooting-method":
     "A way of setting up trajectory optimisation that simulates forward from the start and adjusts the controls to fix where it ends up.",
   "contact-implicit":
-    "Trajectory optimisation that decides when and where contact happens as part of the optimisation, rather than being told in advance. Powerful and combinatorially hard.",
+    "Trajectory optimisation that decides when and where contact happens as part of the optimisation, rather than being told in advance. Powerful, but the problem it solves is non-smooth and hard.",
   "lyapunov-function":
     "A made-up energy-like quantity that is always positive and always shrinks as the system runs. Finding one proves the system settles down, without solving its equations.",
   "region-of-attraction":
@@ -523,7 +523,7 @@ const entries: Record<string, string> = {
   "iso-10218":
     "The international safety standard for industrial robots and how they are installed.",
   "iso-ts-15066":
-    "The technical specification covering robots that share space with people, including force limits set per body region.",
+    "The 2016 technical specification for robots that share space with people, including force limits set per body region. The 2025 edition of ISO 10218-2 consolidates much of it.",
   "speed-and-separation-monitoring":
     "A collaborative safety mode where the robot slows down as a person gets closer and stops if they get too close.",
   "power-and-force-limiting":

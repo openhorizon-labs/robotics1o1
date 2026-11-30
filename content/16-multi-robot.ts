@@ -59,10 +59,10 @@ export const multiRobot: Module = {
         "Formation control uses the same graph machinery with a target relative position on each edge, and the choice of what to constrain matters: distance-only constraints tolerate a global rotation the team never needs to agree on, while full relative-position constraints require a shared orientation reference. Task allocation is the discrete counterpart — assigning jobs to robots — solvable optimally by the [[Hungarian algorithm]] centrally, or by distributed auctions where robots bid, which gives up optimality for scalability and robustness to a robot dropping out.",
       ],
       keyIdeas: [
-        "Voronoi partition plus move-to-centroid gives distributed optimal coverage.",
+        "Voronoi partition plus move-to-centroid gives distributed, locally optimal coverage.",
         "Formations built on relative positions need a shared orientation; distances do not.",
         "Hungarian assignment is optimal centrally; auctions scale and tolerate dropouts.",
-        "All of these need only local neighbour information.",
+        "Coverage, formations and auctions need only local neighbour information.",
       ],
       practice:
         "Sketch the Voronoi cells for four robots in a room and mark where each should move.",

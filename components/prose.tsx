@@ -1,4 +1,5 @@
 import { Term } from "@/components/term";
+import { Typeset } from "@/components/typeset";
 import { define } from "@/lib/glossary";
 import { mark, split } from "@/lib/markup";
 
@@ -14,7 +15,7 @@ export function Prose({ text }: { text: string }) {
 
   for (const m of text.matchAll(mark())) {
     const at = m.index;
-    if (at > last) parts.push(text.slice(last, at));
+    if (at > last) parts.push(<Typeset key={`t${last}`} text={text.slice(last, at)} />);
 
     const [lookup, shown] = split(m[1]);
     const definition = define(lookup);
@@ -32,6 +33,6 @@ export function Prose({ text }: { text: string }) {
     last = at + m[0].length;
   }
 
-  if (last < text.length) parts.push(text.slice(last));
+  if (last < text.length) parts.push(<Typeset key={`t${last}`} text={text.slice(last)} />);
   return <>{parts}</>;
 }

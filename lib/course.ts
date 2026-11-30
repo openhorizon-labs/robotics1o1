@@ -27,8 +27,11 @@ import { deployment } from "@/content/25-deployment";
 import { researchPractice } from "@/content/26-research-practice";
 import { figures } from "@/components/figures";
 import { define, glossary } from "@/lib/glossary";
+import { plain } from "@/lib/markup";
+import { assertExplained, explainWorked } from "@/lib/notation";
 import {
   levels,
+  type Lesson,
   type Level,
   type Module,
   type NumberedModule,
@@ -41,7 +44,7 @@ export const course = {
   title: "Robotics 1O1",
   tagline: "Robotics and physical AI, explained simply",
   blurb:
-    "A full path through robotics and physical AI, written in plain English. It starts with the maths you need and ends with AI models running on real robots. Every lesson is short, and every lesson links to the university course or paper it came from, so you can always go deeper.",
+    "A full path through robotics and physical AI, written in plain English. It starts with the maths you need and ends with AI models running on real robots. Every lesson is short, ends with a three-question check, and links to the university course or paper it came from, so you can always go deeper.",
 };
 
 /**
@@ -129,6 +132,11 @@ function validate(list: Module[]) {
         ...lesson.keyIdeas,
       ].join(" ");
 
+      // Every maths symbol in the text must be one the reader can look up,
+      // and every letter in a derivation must be defined in its key.
+      assertExplained(`Lesson "${lesson.slug}"`, plain(`${lesson.title} ${text}`));
+      if (lesson.worked) explainWorked(`Worked example in "${lesson.slug}"`, lesson.worked);
+
       for (const m of text.matchAll(/\[\[([^\]]+)\]\]/g)) {
         const lookup = m[1].includes("|") ? m[1].split("|", 2)[0] : m[1];
         if (!define(lookup)) {
@@ -142,6 +150,16 @@ function validate(list: Module[]) {
 }
 
 validate(source);
+
+for (const [term, definition] of Object.entries(glossary)) {
+  assertExplained(`Glossary entry "${term}"`, definition);
+}
+for (const part of source) {
+  assertExplained(`Module "${part.key}"`, JSON.stringify({ ...part, lessons: [] }));
+}
+for (const level of levels) {
+  assertExplained(`Level "${level.id}"`, `${level.title} ${level.blurb}`);
+}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -187,6 +205,26 @@ export const stats = {
 };
 
 export type Stats = typeof stats;
+
+/**
+ * Minutes to read the page itself at 200 words a minute, rounded up. The
+ * authored `minutes` is study time: the page plus the practice task and the
+ * linked sources, which is most of it.
+ */
+export function readingMinutes(lesson: Lesson) {
+  const text = [
+    lesson.summary,
+    ...lesson.body,
+    ...lesson.keyIdeas,
+    lesson.practice,
+    ...(lesson.worked?.steps.flatMap((s) => [s.note ?? "", s.math ?? ""]) ?? []),
+  ]
+    .join(" ")
+    // TeX commands and markup are not words a reader reads.
+    .replace(/\\[a-zA-Z]+|[$&{}_^\\]/g, " ");
+  const words = plain(text).split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
 
 export function getLesson(slug: string) {
   const index = allLessons.findIndex((entry) => entry.lesson.slug === slug);

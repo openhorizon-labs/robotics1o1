@@ -19,6 +19,21 @@ const L = {
   letterSpacing: "0.06em",
 } as const;
 
+/**
+ * A label with a subscript, like θ₁. No font the site ships has Unicode
+ * subscript digits, so the digit is drawn small and lowered instead.
+ */
+function Sub({ base, sub }: { base: string; sub: string }) {
+  return (
+    <>
+      {base}
+      <tspan fontSize="8" dy="3">
+        {sub}
+      </tspan>
+    </>
+  );
+}
+
 function Svg({
   children,
   viewBox,
@@ -92,11 +107,11 @@ function TwoLink() {
 
       <path d="M118 185 A38 38 0 0 0 106 160" stroke={measure} strokeWidth="1.2" fill="none" />
       <path d="M208 100 A38 38 0 0 0 205 112" stroke={measure} strokeWidth="1.2" fill="none" />
-      <text x="120" y="164" fill={measure} {...L}>θ₁</text>
-      <text x="212" y="120" fill={measure} {...L}>θ₂</text>
+      <text x="120" y="164" fill={measure} {...L}><Sub base="θ" sub="1" /></text>
+      <text x="212" y="120" fill={measure} {...L}><Sub base="θ" sub="2" /></text>
 
-      <text x="108" y="132" fill={ink} {...L}>L₁</text>
-      <text x="230" y="105" fill={ink} {...L}>L₂</text>
+      <text x="108" y="132" fill={ink} {...L}><Sub base="L" sub="1" /></text>
+      <text x="230" y="105" fill={ink} {...L}><Sub base="L" sub="2" /></text>
 
       <circle cx="80" cy="185" r="6" fill="var(--color-panel)" stroke={ink} strokeWidth="2.5" />
       <circle cx="170" cy="100" r="6" fill="var(--color-panel)" stroke={ink} strokeWidth="2.5" />
@@ -205,8 +220,8 @@ function CSpace() {
       <rect x="266" y="30" width="170" height="170" fill="none" stroke={hair} strokeWidth="1" />
       <line x1="266" y1="200" x2="436" y2="200" stroke={ink} strokeWidth="1" opacity="0.4" />
       <line x1="266" y1="30" x2="266" y2="200" stroke={ink} strokeWidth="1" opacity="0.4" />
-      <text x="418" y="214" fill={ink} {...L}>θ₁</text>
-      <text x="250" y="40" fill={ink} {...L}>θ₂</text>
+      <text x="418" y="214" fill={ink} {...L}><Sub base="θ" sub="1" /></text>
+      <text x="250" y="40" fill={ink} {...L}><Sub base="θ" sub="2" /></text>
 
       {/* the obstacle, now a strange blob */}
       <path

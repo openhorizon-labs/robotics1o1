@@ -15,7 +15,7 @@ export const manipulation: Module = {
       summary:
         "Choosing where to put the fingers, and knowing whether the grasp will hold.",
       body: [
-        "A grasp is a set of contact points and the forces they can apply. [[Force closure]] asks whether the fingers can resist an arbitrary external wrench; [[form closure]] asks whether the geometry alone immobilizes the object regardless of friction. These give you a principled test, and they depend on the [[friction cone]] at each contact — which is why grasp quality collapses on wet or polished surfaces even when the geometry is unchanged.",
+        "A grasp is a set of contact points and the forces they can apply. [[Force closure]] asks whether the fingers can resist an arbitrary external wrench; [[form closure]] asks whether the geometry alone immobilizes the object regardless of friction. These give you a principled test. Most practical grasps rely on force closure, which depends on the [[friction cone]] at each contact — which is why grasp quality collapses on wet or polished surfaces even when the geometry is unchanged.",
         "The analytical route needs an object model you often do not have. Learned grasp detectors instead propose grasp poses directly from a depth image or [[point cloud]], trained on large volumes of simulated attempts, and generalize to novel objects far better than model-based pipelines. The practical stack proposes many candidates, ranks them, checks reachability and collision for the top few, and keeps a fallback ready because the first choice will sometimes fail.",
       ],
       keyIdeas: [

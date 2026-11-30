@@ -35,7 +35,7 @@ export const vla: Module = {
       summary:
         "How the field got here, and what each step actually contributed.",
       body: [
-        "RT-1 established that a single [[transformer]] trained on a large, diverse robot dataset could execute many language-conditioned manipulation tasks — scale and diversity of robot data mattered more than architecture. RT-2 then made the key move of building on a vision-language model pretrained on web data and expressing actions as tokens the model already knew how to emit, which transferred semantic generalization into control.",
+        "RT-1 established that a single [[transformer]] trained on a large, diverse robot dataset could execute many language-conditioned manipulation tasks, and that the diversity of the data mattered more than its sheer quantity. RT-2 then made the key move of building on a vision-language model pretrained on web data and expressing actions as tokens the model already knew how to emit, which transferred semantic generalization into control.",
         "Open models followed and are what most people can actually build on. OpenVLA released weights and training recipes for a competitive VLA, making [[fine-tuning]] on your own robot a normal engineering task rather than a research programme. The π0 family pushed toward [[flow-matching]] action generation for higher-frequency, more dexterous control. Treat this as a moving lineage rather than a fixed leaderboard — verify current capabilities against sources rather than assuming today's ordering holds.",
       ],
       keyIdeas: [
@@ -113,10 +113,10 @@ export const vla: Module = {
       title: "Robots that think before acting",
       minutes: 18,
       summary:
-        "The newest shift: reasoning in words first, then moving.",
+        "A recent shift: reasoning in words first, then moving.",
       body: [
-        "Early [[VLA]] models mapped an image and an instruction straight to motion. That works for short tasks and struggles with anything requiring several steps, because nothing in the model tracks progress or thinks ahead. The current direction, visible in Google DeepMind's Gemini Robotics 1.5 and its embodied-reasoning sibling, is [[hierarchical inference]]: the model first reasons in natural language about what needs doing and in what order, then a second stage turns each step into motion. The robot can explain its plan, which also makes failures far easier to diagnose.",
-        "This brings genuinely new abilities. A robot can be asked to sort recycling according to local rules it must look up, use a tool it was not explicitly trained on, or notice that a step failed and revise the plan. Physical Intelligence's π0.5 attacks the same problem from the data side, training on a mixture of robot demonstrations, web data and verbal instructions to reach [[open-world generalization]] in homes it has never entered. The honest caveat is that reasoning in words does not create physical skill. A model can describe folding a shirt perfectly and still lack the contact control to do it.",
+        "Early [[VLA]] models mapped an image and an instruction straight to motion. That works for short tasks and struggles with anything requiring several steps, because nothing in the model tracks progress or thinks ahead. A major direction as of 2025, visible in Google DeepMind's Gemini Robotics 1.5 and its embodied-reasoning sibling, is [[hierarchical inference]]: the model first reasons in natural language about what needs doing and in what order, then a second stage turns each step into motion. The robot can explain its plan, which also makes failures far easier to diagnose.",
+        "This brings genuinely new abilities. A robot can be asked to sort recycling according to local rules it must look up, use a tool it was not explicitly trained on, or notice that a step failed and revise the plan. Physical Intelligence's π0.5 also predicts a subtask in words before acting, and leans hard on the data side, training on a mixture of robot demonstrations, web data and verbal instructions to reach [[open-world generalization]] in homes it has never entered. The honest caveat is that reasoning in words does not create physical skill. A model can describe folding a shirt perfectly and still lack the contact control to do it.",
       ],
       keyIdeas: [
         "[[hierarchical inference]]: reason about the plan in words, then generate motion.",

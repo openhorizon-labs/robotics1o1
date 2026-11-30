@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LessonCheck } from "@/components/lesson-check";
 import { LessonControls } from "@/components/lesson-controls";
+import { LessonNotes, PrereqNotice, SaveToggle } from "@/components/lesson-tools";
+import { MathText, Tex } from "@/components/math";
 import { ModuleNav } from "@/components/module-nav";
 import { Figure } from "@/components/figures";
 import { Prose, plain } from "@/components/prose";
 import { Footer } from "@/components/footer";
-import { Search } from "@/components/search";
+import { SiteHeader } from "@/components/site-header";
+import { SymbolKey } from "@/components/symbol-key";
 import { LessonLd } from "@/components/structured-data";
-import { Wordmark } from "@/components/wordmark";
-import { allLessons, getLesson, levels, stats, totalLessons } from "@/lib/course";
+import { getCheck } from "@/lib/checks";
+import {
+  allLessons,
+  getLesson,
+  levels,
+  modules,
+  readingMinutes,
+  stats,
+  totalLessons,
+} from "@/lib/course";
+import { explainText, explainWorked } from "@/lib/notation";
 import { pathwaysForLesson } from "@/lib/paths";
 
 export function generateStaticParams() {
@@ -53,6 +66,23 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
   const sibling = (e: typeof prev) =>
     e ? { slug: e.lesson.slug, code: e.lesson.code, title: e.lesson.title } : null;
   const onPaths = pathwaysForLesson(lesson.slug);
+  const check = getCheck(lesson.slug);
+  const prereqParts = module.prereqs
+    .map((key) => modules.find((m) => m.key === key))
+    .filter((m) => m !== undefined)
+    .map((m) => ({
+      id: m.id,
+      title: m.title,
+      lessons: m.lessons.map((l) => l.slug),
+    }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  // Symbols in the lesson's own text, and the full key for its derivation.
+  const proseKey = explainText(
+    plain([lesson.summary, ...lesson.body, ...lesson.keyIdeas, lesson.practice].join(" ")),
+  ).map(({ tex, say, means }) => ({ tex, say, means }));
+  const workedKey = lesson.worked
+    ? explainWorked(lesson.slug, lesson.worked)
+    : { own: [], notation: [] };
 
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
@@ -64,23 +94,13 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
         position={index + 1}
         section={levels.find((l) => l.id === module.level)?.title ?? ""}
       />
-      <header className="flex items-center justify-between border-b border-hair py-4">
-        <Link
-          href="/"
-          className="flex items-baseline gap-3 transition-colors hover:text-signal-deep"
-        >
-          <span className="t-data text-xs text-muted">←</span>
-          <Wordmark className="text-base" />
-        </Link>
-        <div className="flex items-center gap-4">
-          <Search />
-          <p className="t-data text-xs text-muted">
-            {String(index + 1).padStart(2, "0")}
-            <span className="text-hair"> / </span>
-            {totalLessons}
-          </p>
-        </div>
-      </header>
+      <SiteHeader>
+        <p className="t-data hidden text-xs text-muted md:block">
+          {String(index + 1).padStart(2, "0")}
+          <span className="text-hair"> / </span>
+          {totalLessons}
+        </p>
+      </SiteHeader>
 
       <div className="grid gap-12 py-12 lg:grid-cols-[15rem_1fr] lg:gap-16 lg:py-16">
         <aside className="lg:sticky lg:top-10 lg:self-start">
@@ -121,19 +141,35 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
         </aside>
 
         <main className="min-w-0">
-          <p className="t-legend text-signal-deep">
-            {lesson.code} · {lesson.minutes} min
-            <span className="text-hair"> · </span>
-            <span className="text-muted">
-              {levels.find((l) => l.id === module.level)?.title}
-            </span>
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+            <p className="t-legend text-signal-deep">
+              {lesson.code}
+              <span className="text-hair"> · </span>
+              <span
+                className="text-muted"
+                title="Reading time for this page, then the time to also do the practice task and follow up at the sources"
+              >
+                {readingMinutes(lesson)} min read · {lesson.minutes} min study
+              </span>
+              <span className="text-hair"> · </span>
+              <span className="text-muted">
+                {levels.find((l) => l.id === module.level)?.title}
+              </span>
+            </p>
+            <SaveToggle slug={lesson.slug} />
+          </div>
           <h1 className="t-display mt-4 text-[2.15rem] sm:text-[2.75rem]">
             {lesson.title}
           </h1>
           <p className="mt-5 max-w-xl border-l-2 border-signal pl-4 text-[1.05rem] leading-relaxed text-muted">
             <Prose text={lesson.summary} />
           </p>
+          <PrereqNotice parts={prereqParts} />
+          <SymbolKey
+            title="Symbols in this lesson"
+            notation={proseKey}
+            className="mt-6 max-w-xl border border-hair"
+          />
 
           <div className="mt-10 max-w-xl space-y-6 text-[1.0125rem] leading-[1.75]">
             {lesson.body.map((paragraph, i) => (
@@ -153,22 +189,29 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
                   {lesson.worked.title}
                 </p>
                 <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">
-                  {lesson.worked.goal}
+                  <MathText text={lesson.worked.goal} />
                 </p>
               </div>
+
+              <SymbolKey
+                title="How to read the symbols"
+                own={workedKey.own}
+                notation={workedKey.notation}
+                className="border-b border-hair"
+              />
 
               <ol className="px-5 py-2">
                 {lesson.worked.steps.map((step, i) => (
                   <li key={i} className="border-b border-hair py-4 last:border-b-0">
                     {step.note && (
                       <p className="text-[0.925rem] leading-relaxed text-muted">
-                        {step.note}
+                        <MathText text={step.note} />
                       </p>
                     )}
                     {step.math && (
-                      <pre className="t-data mt-2 overflow-x-auto text-[0.95rem] leading-[1.7] whitespace-pre text-ink">
-                        {step.math}
-                      </pre>
+                      <div className="mt-2 text-ink">
+                        <Tex tex={step.math} display />
+                      </div>
                     )}
                   </li>
                 ))}
@@ -176,7 +219,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
 
               {lesson.worked.result && (
                 <p className="border-t border-ink bg-panel px-5 py-4 text-[0.925rem] leading-relaxed">
-                  {lesson.worked.result}
+                  <MathText text={lesson.worked.result} />
                 </p>
               )}
             </section>
@@ -203,6 +246,12 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
             <h2 className="t-legend text-muted">Try it</h2>
             <p className="mt-3 text-[0.975rem] leading-relaxed"><Prose text={lesson.practice} /></p>
           </section>
+
+          {check && (
+            <LessonCheck key={`check-${lesson.slug}`} slug={lesson.slug} questions={check} />
+          )}
+
+          <LessonNotes key={`notes-${lesson.slug}`} slug={lesson.slug} />
 
           <section className="mt-12 max-w-xl">
             <h2 className="t-legend text-muted">Go deeper at the source</h2>
@@ -237,6 +286,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
             slug={lesson.slug}
             prev={sibling(prev)}
             next={sibling(next)}
+            hasCheck={Boolean(check)}
           />
         </main>
       </div>

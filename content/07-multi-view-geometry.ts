@@ -63,7 +63,7 @@ export const multiViewGeometry: Module = {
         "Triangulation: 2D matches plus known poses give a 3D point.",
         "Ray intersection angle determines conditioning — narrow baselines are weak.",
         "PnP: known 3D points plus their projections give camera pose.",
-        "Both are refined by minimizing reprojection error, not geometric distance.",
+        "Both are refined by minimizing reprojection error in the image, not an algebraic error.",
       ],
       practice:
         "Estimate triangulation error for two cameras 5 cm apart viewing a point 3 m away.",
@@ -96,11 +96,11 @@ export const multiViewGeometry: Module = {
       summary:
         "Fusing cameras with an [[IMU]], because each fixes the other's failure mode.",
       body: [
-        "Cameras and inertial sensors fail in complementary ways, which is why they are almost always paired. An IMU gives high-rate motion with no dependence on scene appearance, but integrating its measurements drifts quickly and its biases wander with temperature. A camera gives drift-free geometry against the world, but it fails under motion blur, low texture, and rapid rotation, and it cannot recover metric scale on its own.",
-        "Fusing them fixes both: the IMU carries you through the frames the camera cannot use and supplies gravity direction and metric scale, while visual observations bound the drift and continuously re-estimate the IMU biases. The engineering difficulty is almost entirely synchronization and calibration — the time offset between the two streams and the rigid transform between them must be estimated, often online, because an error of a few milliseconds at speed is a large position error.",
+        "Cameras and inertial sensors fail in complementary ways, which is why they are almost always paired. An IMU gives high-rate motion with no dependence on scene appearance, but integrating its measurements drifts quickly and its biases wander with temperature. A camera ties motion to fixed features in the world, so it drifts far more slowly, but it fails under motion blur, low texture, and rapid rotation, and it cannot recover metric scale on its own.",
+        "Fusing them fixes both: the IMU carries you through the frames the camera cannot use and supplies gravity direction and metric scale, while visual observations hold the drift down and continuously re-estimate the IMU biases. Position and heading still drift slowly; only loop closure or a map removes that. The engineering difficulty is almost entirely synchronization and calibration — the time offset between the two streams and the rigid transform between them must be estimated, often online, because an error of a few milliseconds at speed is a large position error.",
       ],
       keyIdeas: [
-        "IMU: high rate, appearance-independent, drifts. Camera: drift-free, fragile.",
+        "IMU: high rate, appearance-independent, drifts fast. Camera: drifts slowly, fragile.",
         "The IMU supplies metric scale and gravity that vision alone cannot.",
         "Vision bounds IMU drift and re-estimates its biases continuously.",
         "Time offset and camera-IMU extrinsics dominate real-world accuracy.",

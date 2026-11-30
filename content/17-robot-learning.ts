@@ -61,7 +61,7 @@ export const robotLearning: Module = {
       keyIdeas: [
         "Policy gradient: increase the probability of actions that led to high return.",
         "A value-function baseline reduces variance; that pairing is actor-critic.",
-        "Oversized updates are unrecoverable because the policy collects its own data.",
+        "Oversized updates can be unrecoverable because the policy collects its own data.",
         "PPO and trust-region methods bound the update. Reliability beats peak efficiency.",
       ],
       practice:

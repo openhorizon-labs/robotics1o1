@@ -55,14 +55,14 @@ export const mathBackground: Module = {
       summary:
         "Why some problems get solved in milliseconds and others do not.",
       body: [
-        "The most useful split in optimisation is convex versus not. A convex problem is bowl-shaped. It has one lowest point, solvers find it reliably, and you can safely run it inside a robot's control loop. That is why robot controllers are written as [[quadratic-program|quadratic programs]]. A non-convex problem is a landscape with many valleys. The solver finds whichever valley is nearest to where it started, so the answer depends on your starting guess. Planning motions through contact lives here.",
+        "The most useful split in optimisation is convex versus not. A convex problem is bowl-shaped. It has one lowest point, solvers find it reliably, and you can safely run it inside a robot's control loop. That is why whole-body and task-space robot controllers are written as [[quadratic-program|quadratic programs]]. A non-convex problem is a landscape with many valleys. The solver finds whichever valley is nearest to where it started, so the answer depends on your starting guess. Planning motions through contact lives here.",
         "Constraints are the other half. [[lagrange-multiplier|Lagrange multipliers]] and the [[KKT conditions]] describe what the best answer looks like when a limit is pushing back on you. The nice part is that the multipliers mean something physical. In robotics they are often literally the contact forces. So you can read a solver's output as physics rather than as numbers you have to trust blindly.",
       ],
       keyIdeas: [
         "Convex means bowl-shaped: one answer, found reliably, safe in a control loop.",
         "Non-convex means many valleys, so your starting guess decides the answer.",
         "KKT conditions describe the best answer when limits are pushing back.",
-        "Quadratic programs are the workhorse. Robot controllers are usually one.",
+        "Quadratic programs are the workhorse. Whole-body controllers are usually one.",
       ],
       practice:
         "Decide whether adding an obstacle to avoid keeps your problem bowl-shaped.",
@@ -75,13 +75,13 @@ export const mathBackground: Module = {
       summary:
         "Motion is smooth and continuous. Computers can only take small jumps.",
       body: [
-        "A robot moves smoothly through time. Your computer steps forward in small jumps. That gap causes a lot of strange simulation behaviour. The simplest method, called [[explicit Euler]], quietly adds energy to anything that swings, so a simulated pendulum slowly swings higher and higher for no physical reason. Better methods fix this but cost more. Stiff systems, which mix very fast and very slow motion, force tiny steps no matter what. A hard contact next to a slow arm is exactly that mix.",
+        "A robot moves smoothly through time. Your computer steps forward in small jumps. That gap causes a lot of strange simulation behaviour. The simplest method, called [[explicit Euler]], quietly adds energy to anything that swings, so a simulated pendulum slowly swings higher and higher for no physical reason. Better methods fix this but cost more. Stiff systems, which mix very fast and very slow motion, force explicit methods into tiny steps; implicit methods take larger steps safely, at more cost per step. A hard contact next to a slow arm is exactly that mix.",
         "Two habits help. First, check your step size and method before you debug odd simulation behaviour, because a physics bug and a stepping artefact look identical. Second, learn what linearisation means. It replaces curved motion with a straight-line approximation near one operating point. Almost every control tool you will meet works on that straight-line version, and all of it becomes less true the further you move from that point.",
       ],
       keyIdeas: [
         "Stepping through time in jumps adds error. The method decides how much.",
         "Explicit Euler adds fake energy. Swinging things gain amplitude.",
-        "Contact makes robot motion stiff, which forces very small steps.",
+        "Contact makes robot motion stiff. Explicit methods then need very small steps.",
         "Linearising means using a straight-line stand-in near one operating point.",
       ],
       practice:

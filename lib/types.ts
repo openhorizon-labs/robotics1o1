@@ -44,8 +44,22 @@ export type Source = {
   kind: "course" | "book" | "paper" | "video" | "code" | "docs";
 };
 
-/** One line of a derivation: a plain-English note, an expression, or both. */
+/**
+ * One line of a derivation: a plain-English note, an expression, or both.
+ * `math` is TeX, typeset on the server. Notes, goal and result may hold
+ * inline maths between dollar signs: "at angle $\\theta_1$".
+ */
 export type WorkedStep = { note?: string; math?: string };
+
+/** One row of a worked example's reading key: a letter it defines. */
+export type SymbolRow = {
+  /** TeX for the symbol, e.g. "L_1,\\ L_2". */
+  tex: string;
+  /** How to say it out loud. */
+  say: string;
+  /** What it stands for in this example. May hold inline $TeX$. */
+  means: string;
+};
 
 export type Worked = {
   title: string;
@@ -53,6 +67,11 @@ export type Worked = {
   goal: string;
   steps: WorkedStep[];
   result?: string;
+  /**
+   * Every letter the example uses, defined for someone new to the notation.
+   * The build fails if the maths uses a letter this list leaves out.
+   */
+  symbols: SymbolRow[];
 };
 
 export type Lesson = {
@@ -80,6 +99,24 @@ export type Module = {
   prereqs: string[];
   lessons: Lesson[];
 };
+
+/**
+ * One multiple-choice question in a lesson's knowledge check. Every question
+ * must be answerable from that lesson's own text, so a reader who has read it
+ * carefully can pass without leaving the page.
+ */
+export type CheckQuestion = {
+  prompt: string;
+  /** Three or four options, exactly one of them correct. Plain text, no markup. */
+  options: string[];
+  /** Index into `options` of the correct one. Display order is shuffled. */
+  answer: number;
+  /** Shown after answering: why the right option is right. */
+  why: string;
+};
+
+/** Knowledge checks for one module, keyed by lesson slug. */
+export type ModuleChecks = Record<string, CheckQuestion[]>;
 
 /** Display numbering is derived from position, never stored. */
 export type NumberedLesson = Lesson & { code: string };

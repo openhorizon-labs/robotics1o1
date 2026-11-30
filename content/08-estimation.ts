@@ -79,7 +79,7 @@ export const estimation: Module = {
         "[[Loop closure]] is what makes it work. Recognizing a place you visited before adds an edge that ties two distant parts of the trajectory together, and the optimizer redistributes accumulated drift across the whole graph. Recognizing the wrong place adds a false constraint that can corrupt the entire map, which is why place recognition is validated geometrically before it is ever trusted.",
       ],
       keyIdeas: [
-        "[[Pose-graph]] [[SLAM]]: nodes are poses and landmarks, edges are relative measurements.",
+        "[[Pose-graph]] [[SLAM]]: nodes are poses, edges are relative measurements. Add landmarks and it is a factor graph.",
         "Solve globally rather than filtering forward; drift redistributes.",
         "Loop closure removes accumulated drift and is the highest-value measurement.",
         "A false loop closure can destroy a map. Validate geometrically before accepting.",

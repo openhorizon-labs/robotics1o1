@@ -4,9 +4,8 @@ import Link from "next/link";
 import { Arm } from "@/components/arm";
 import { Footer } from "@/components/footer";
 import { PathsBand } from "@/components/path-cards";
-import { Search } from "@/components/search";
-import { Wordmark } from "@/components/wordmark";
-import { useProgress } from "@/lib/progress";
+import { SiteHeader } from "@/components/site-header";
+import { useLearner, useProgress } from "@/lib/progress";
 import type { Stats } from "@/lib/course";
 import type { PathOutline } from "@/lib/paths";
 import type { Level } from "@/lib/types";
@@ -55,29 +54,26 @@ export function CourseIndex({
   const progress = all.length ? done.size / all.length : 0;
   const totalMinutes = all.reduce((sum, l) => sum + l.minutes, 0);
 
-  const next = all.find((l) => !done.has(l.slug));
+  // Resume where the reader last was, if that lesson is still open; otherwise
+  // the first lesson not yet done, in reading order.
+  const { lessons: records } = useLearner();
+  const resume = all
+    .filter((l) => !done.has(l.slug) && records[l.slug]?.visited)
+    .sort((a, b) => records[b.slug].visited! - records[a.slug].visited!)[0];
+  const next = resume ?? all.find((l) => !done.has(l.slug));
+  const started = done.size > 0 || Boolean(resume);
 
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-hair bg-ground py-4">
-        <Wordmark className="text-base" />
-        <div className="flex items-center gap-4">
-          <Link
-            href="/paths"
-            className="t-legend hidden text-muted transition-colors hover:text-ink sm:inline"
-          >
-            Pathways
-          </Link>
-          <Search />
-          <p className="t-data text-xs text-muted" aria-live="polite">
+      <SiteHeader sticky>
+        <p className="t-data hidden text-xs text-muted md:block" aria-live="polite">
           <span className="text-ink">{String(done.size).padStart(2, "0")}</span>
           <span className="text-hair"> / </span>
-          {all.length} lessons
+          {all.length}
           <span className="text-hair"> · </span>
-            <span className="text-signal-deep">{Math.round(progress * 100)}%</span>
-          </p>
-        </div>
-      </header>
+          <span className="text-signal-deep">{Math.round(progress * 100)}%</span>
+        </p>
+      </SiteHeader>
 
       <section className="grid gap-10 border-b border-hair py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:py-20">
         <div>
@@ -103,13 +99,13 @@ export function CourseIndex({
                 className="inline-flex items-baseline gap-3 border border-ink bg-ink px-5 py-3 text-sm font-medium text-panel transition-colors hover:border-signal hover:bg-signal"
               >
                 <span className="t-data text-xs opacity-70">{next.code}</span>
-                {done.size === 0 ? "Start the course" : "Continue"}
+                {started ? `Continue: ${next.title}` : "Start the course"}
               </Link>
               <Link
-                href="/paths"
+                href={started ? "/learn" : "/paths"}
                 className="inline-flex items-baseline gap-2 border border-hair px-5 py-3 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink"
               >
-                Or pick a pathway
+                {started ? "My learning" : "Or pick a pathway"}
                 <span aria-hidden className="t-data text-xs">→</span>
               </Link>
             </div>

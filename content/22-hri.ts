@@ -56,7 +56,7 @@ export const hri: Module = {
         "Splitting control between person and robot, continuously rather than by handoff.",
       body: [
         "Full teleoperation is exhausting and full autonomy is not reliable enough for most real tasks, so the useful region is between them. [[Shared autonomy]] blends operator input with the robot's own inference of what they are trying to do: the robot predicts the goal from partial input and assists toward it, with assistance increasing as confidence grows. Assistive feeding and wheelchair-mounted arms are where this has mattered most, because the operator's input bandwidth is genuinely limited.",
-        "The design tension is arbitration. Assist too aggressively and the operator loses the sense of being in control, fights the robot, and trusts it less — a well-documented failure that degrades performance below either extreme. Assist too little and you have not helped. The workable pattern scales assistance with the robot's confidence in its goal prediction and keeps the operator's ability to override immediate and obvious, because the feeling of authority matters independently of whether the robot's guess was right.",
+        "The design tension is arbitration. Assist too aggressively and the operator loses the sense of being in control, fights the robot, and trusts it less — a well-documented failure that makes the pair perform worse, most of all when the robot's guess is wrong. Assist too little and you have not helped. The workable pattern scales assistance with the robot's confidence in its goal prediction and keeps the operator's ability to override immediate and obvious, because the feeling of authority matters independently of whether the robot's guess was right.",
       ],
       keyIdeas: [
         "Predict the operator's goal from partial input; assist in proportion to confidence.",
@@ -75,11 +75,11 @@ export const hri: Module = {
       summary:
         "The regulatory framework that decides whether your robot may share a room with a person.",
       body: [
-        "Industrial robot safety is governed by [[ISO 10218]] for the robot and its integration, with [[iso-ts-15066|ISO/TS 15066]] providing the technical specification for collaborative operation. Together they define four collaborative modes: safety-rated monitored stop, hand-guiding, [[speed and separation monitoring]], and [[power and force limiting]]. Each is a different bargain — the first stops the robot when a person enters, the third slows it as separation shrinks, and the fourth caps contact forces so incidental contact is tolerable.",
+        "Industrial robot safety is governed by [[ISO 10218]] for the robot and its integration. Collaborative operation was specified separately in [[iso-ts-15066|ISO/TS 15066]], and the 2025 edition of ISO 10218-2 consolidates much of it. The 2011 standard and the TS framed collaboration as four modes: safety-rated monitored stop, hand-guiding, [[speed and separation monitoring]], and [[power and force limiting]]. Each is a different bargain — the first stops the robot when a person enters, the third slows it as separation shrinks, and the fourth caps contact forces so incidental contact is tolerable.",
         "The part engineers most often miss is that TS 15066 specifies biomechanical limits per body region, derived from pain-onset thresholds — a permissible force for a forearm differs from one for a face. Certification therefore constrains the machine's mass, speed, and geometry, not merely its software, and it is a system-level property of the robot, tool, workpiece, and cell together. A safe robot holding a knife is not a safe system. Design for the applicable mode from the start; retrofitting compliance onto a finished machine is usually a redesign.",
       ],
       keyIdeas: [
-        "[[ISO 10218]] covers robots and integration; [[iso-ts-15066|ISO/TS 15066]] specifies collaborative operation.",
+        "[[ISO 10218]] covers robots and integration; its 2025 edition consolidates much of [[iso-ts-15066|ISO/TS 15066]] on collaboration.",
         "Four modes: monitored stop, hand-guiding, speed-and-separation, power-and-force limiting.",
         "Force limits are per body region, derived from pain-onset thresholds.",
         "Safety is a property of the whole cell — robot plus tool plus workpiece plus layout.",

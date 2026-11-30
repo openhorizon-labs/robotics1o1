@@ -55,7 +55,7 @@ export const locomotion: Module = {
       summary:
         "What “balanced” actually means, and where the next foot has to go.",
       body: [
-        "Static balance is easy to state: keep the ground projection of the centre of mass inside the [[support polygon]] formed by the feet. Walking is not static, so the useful generalization is the [[zmp|zero-moment point]] — the point on the ground where the net ground reaction produces no horizontal moment. Keep the ZMP inside the support polygon and the robot does not tip; let it reach the edge and rotation about that edge begins.",
+        "Static balance is easy to state: keep the ground projection of the centre of mass inside the [[support polygon]] formed by the feet. Walking is not static, so the useful generalization is the [[zmp|zero-moment point]] — the point on the ground where the net ground reaction produces no horizontal moment. Keep the ZMP strictly inside the support polygon and the robot does not tip. The ZMP can never leave the polygon; when the motion demands it would, it sits on the edge and the robot starts to rotate about that edge.",
         "For recovery, the [[capture point]] is the more actionable idea: given the current centre-of-mass position and velocity, it is where you must place a foot to come to a stop. It converts a stability question into a target location, which is directly what a footstep planner needs. Push a standing robot and the capture point tells you not just that it must step, but where and how urgently.",
       ],
       keyIdeas: [
@@ -77,7 +77,7 @@ export const locomotion: Module = {
         "Turning a centre-of-mass plan into torques for every joint, many times a second.",
       body: [
         "A whole-body controller takes the desired centre-of-mass motion, contact forces, and task objectives and solves for joint torques that achieve as much of it as physics allows. It is usually posed as a [[quadratic program]] solved every control cycle, with the [[equations of motion]], [[friction-cone|friction cones]], torque limits, and contact constraints all entering as constraints, and competing objectives resolved by weights or a strict priority ordering.",
-        "[[mpc|Model predictive control]] sits above it, re-planning contact schedule and centre-of-mass trajectory over a horizon of roughly a second. This MPC-over-whole-body-QP stack is what runs on most capable quadrupeds and humanoids today, and it is the reason optimal control and dynamics were worth learning properly: this is where every one of those pieces shows up at once, under a hard real-time deadline.",
+        "[[mpc|Model predictive control]] sits above it, re-planning contact schedule and centre-of-mass trajectory over a horizon of roughly a second. This MPC-over-whole-body-QP stack is the standard model-based design for quadrupeds and humanoids, with learned policies now a common alternative, and it is the reason optimal control and dynamics were worth learning properly: this is where every one of those pieces shows up at once, under a hard real-time deadline.",
       ],
       keyIdeas: [
         "[[Whole-body control]] is a QP solved each cycle for joint torques.",

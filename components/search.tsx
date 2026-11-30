@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useRouter } from "next/navigation";
+import { Typeset } from "@/components/typeset";
 import type { SearchIndex } from "@/lib/search";
 
 import { type Hit, highlight, search, tokenize } from "@/lib/rank";
@@ -15,6 +16,7 @@ import { type Hit, highlight, search, tokenize } from "@/lib/rank";
 export function Search() {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
   const [open, setOpen] = useState(false);
@@ -38,7 +40,16 @@ export function Search() {
       if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((o) => !o);
+        return;
       }
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      const typing =
+        el?.isContentEditable ||
+        ["INPUT", "TEXTAREA", "SELECT"].includes(el?.tagName ?? "");
+      if (typing) return;
+      e.preventDefault();
+      setOpen(true);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -61,7 +72,11 @@ export function Search() {
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
+    if (open && !el.open) {
+      el.showModal();
+      // A query left from last time is selected, so typing replaces it.
+      inputRef.current?.select();
+    }
     if (!open && el.open) el.close();
   }, [open]);
 
@@ -133,6 +148,7 @@ export function Search() {
             <path d="M10.5 10.5 L14 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
           <input
+            ref={inputRef}
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -150,7 +166,7 @@ export function Search() {
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto">
+        <div className="max-h-[60vh] overflow-y-auto overscroll-contain">
           {query && !index && (
             <p className="t-legend px-4 py-6 text-muted">Loading index…</p>
           )}
@@ -165,7 +181,10 @@ export function Search() {
 
           {!query && (
             <p className="px-4 py-6 text-sm leading-relaxed text-muted">
-              Search all 126 lessons and 267 technical terms. Try{" "}
+              {index
+                ? `Search all ${index.lessons.length} lessons, ${index.terms.length} technical terms and ${index.paths?.length ?? 0} pathways.`
+                : "Search every lesson, technical term and pathway."}{" "}
+              Try{" "}
               <span className="text-ink">Jacobian</span>,{" "}
               <span className="text-ink">gimbal lock</span>, or{" "}
               <span className="text-ink">diffusion</span>.
@@ -193,14 +212,14 @@ export function Search() {
                       <p className="mt-1 text-[0.95rem] text-ink">
                         {highlight(hit.doc.title, tokens).map((part, j) =>
                           tokens.includes(part.toLowerCase()) ? (
-                            <mark key={j}>{part}</mark>
+                            <mark key={j}><Typeset text={part} /></mark>
                           ) : (
-                            part
+                            <Typeset key={j} text={part} />
                           ),
                         )}
                       </p>
                       <p className="mt-1 text-[0.85rem] leading-relaxed text-muted">
-                        {hit.doc.job}
+                        <Typeset text={hit.doc.job} />
                       </p>
                     </button>
                   </li>
@@ -225,14 +244,14 @@ export function Search() {
                       <p className="mt-1 text-[0.95rem] text-ink">
                         {highlight(hit.doc.term, tokens).map((part, j) =>
                           tokens.includes(part.toLowerCase()) ? (
-                            <mark key={j}>{part}</mark>
+                            <mark key={j}><Typeset text={part} /></mark>
                           ) : (
-                            part
+                            <Typeset key={j} text={part} />
                           ),
                         )}
                       </p>
                       <p className="mt-1 text-[0.85rem] leading-relaxed text-muted">
-                        {hit.doc.definition}
+                        <Typeset text={hit.doc.definition} />
                       </p>
                     </button>
                   </li>
@@ -255,18 +274,18 @@ export function Search() {
                     <p className="mt-1 text-[0.95rem] text-ink">
                       {highlight(hit.doc.title, tokens).map((part, j) =>
                         tokens.includes(part.toLowerCase()) ? (
-                          <mark key={j}>{part}</mark>
+                          <mark key={j}><Typeset text={part} /></mark>
                         ) : (
-                          part
+                          <Typeset key={j} text={part} />
                         ),
                       )}
                     </p>
                     <p className="mt-1 line-clamp-2 text-[0.85rem] leading-relaxed text-muted">
                       {highlight(hit.snippet, tokens).map((part, j) =>
                         tokens.includes(part.toLowerCase()) ? (
-                          <mark key={j}>{part}</mark>
+                          <mark key={j}><Typeset text={part} /></mark>
                         ) : (
-                          part
+                          <Typeset key={j} text={part} />
                         ),
                       )}
                     </p>

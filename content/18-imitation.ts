@@ -55,7 +55,7 @@ export const imitation: Module = {
       summary:
         "Predicting a short sequence of actions instead of one, and why it helps so much.",
       body: [
-        "A policy that predicts one action per observation has to be re-queried constantly, and every prediction is an independent chance to be inconsistent with the last. [[Action chunking]] predicts a short horizon — typically tens of steps — and executes it before re-planning. This alone cuts the effective number of decisions per episode, which directly reduces how much [[compounding error]] accumulates.",
+        "A policy that predicts one action per observation has to be re-queried constantly, and every prediction is an independent chance to be inconsistent with the last. [[Action chunking]] predicts a short horizon — typically tens of steps — and commits to it, either executing the chunk before asking again or asking every step and blending the overlapping chunks. This alone cuts the effective number of decisions per episode, which directly reduces how much [[compounding error]] accumulates.",
         "It also resolves multimodality. Demonstrations of the same task differ; asked for a single next action, a policy trained on both averages them into something neither demonstrator did and that may not work at all. Committing to a coherent chunk keeps the policy on one mode. ACT, which pairs chunking with a [[transformer]] and [[temporal ensembling]] across overlapping chunks, made this standard practice for low-cost manipulation, and chunk length is now a first-class hyperparameter.",
       ],
       keyIdeas: [
@@ -95,7 +95,7 @@ export const imitation: Module = {
       summary:
         "The unglamorous infrastructure that decides whether any of this works.",
       body: [
-        "Robot learning is bottlenecked on data, and robot data is expensive, heterogeneous, and embodiment-specific in a way text and images are not. Shared formats and open datasets exist precisely to make demonstrations reusable across labs and robots. Open X-Embodiment pooled data from many robot types across dozens of institutions and showed that a policy trained on the pooled set outperformed one trained on any single robot's data, which is the clearest evidence so far that robot data is worth sharing. LeRobot's dataset format plus the Hugging Face hub have become a common substrate for the same reason.",
+        "Robot learning is bottlenecked on data, and robot data is expensive, heterogeneous, and embodiment-specific in a way text and images are not. Shared formats and open datasets exist precisely to make demonstrations reusable across labs and robots. Open X-Embodiment pooled data from 22 robot types across 21 institutions and showed that a policy trained on the pooled set usually beat ones trained on a single robot's data, with a larger model needed to gain on robots that already had big datasets, which is the clearest evidence so far that robot data is worth sharing. LeRobot's dataset format plus the Hugging Face hub have become a common substrate for the same reason.",
         "Two facts shape practice. First, quality dominates quantity at small scale: a few hundred consistent, well-recorded demonstrations beat thousands of sloppy ones. Second, diversity dominates at large scale: policies generalize along the axes your data varies — lighting, object instances, positions, distractors — and not at all along axes it holds fixed. Decide which axes matter before collecting, because you cannot add variation to a finished dataset.",
       ],
       keyIdeas: [

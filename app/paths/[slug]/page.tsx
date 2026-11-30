@@ -3,9 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { PathMap, type MapStage } from "@/components/path-map";
-import { Search } from "@/components/search";
+import { SiteHeader } from "@/components/site-header";
 import { PathLd } from "@/components/structured-data";
-import { Wordmark } from "@/components/wordmark";
 import { allLessons, stats } from "@/lib/course";
 import { getPathway, pathCounts, pathways, stepKey } from "@/lib/paths";
 
@@ -87,17 +86,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
         slug={path.slug}
         minutes={counts.minutes}
       />
-      <header className="flex items-center justify-between border-b border-hair py-4">
-        <Link
-          href="/paths"
-          className="flex items-baseline gap-3 transition-colors hover:text-signal-deep"
-        >
-          <span className="t-data text-xs text-muted">←</span>
-          <Wordmark className="text-base" />
-          <span className="t-legend hidden text-muted sm:inline">Pathways</span>
-        </Link>
-        <Search />
-      </header>
+      <SiteHeader />
 
       <section className="border-b border-hair py-12 lg:py-16">
         <p className="t-legend text-signal-deep">

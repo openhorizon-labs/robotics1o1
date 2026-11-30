@@ -75,8 +75,8 @@ export const researchPractice: Module = {
       summary:
         "The arithmetic that decides whether your result is real.",
       body: [
-        "Robot trials are expensive, so sample sizes are small, and small binomial samples are far noisier than intuition suggests. Fourteen successes out of twenty gives a 95% [[confidence interval]] of roughly 48% to 86% — an interval wide enough to contain most competing methods. Reporting 70% without that interval implies a precision the experiment did not produce, and comparing two such numbers as though the larger is better is not a comparison at all.",
-        "Two further hazards recur. Testing many variants and reporting the best is [[multiple comparisons]]: with twenty candidates, one will look good by chance at the 5% level, which is why held-out confirmation of a selected winner matters. And [[seed variance]] in learned policies is often larger than the difference between methods, so a single training run per condition measures the seed rather than the method. Report the interval, report the seeds, and prefer a modest well-supported claim to a strong one that a competent reader will dismantle.",
+        "Robot trials are expensive, so sample sizes are small, and small binomial samples are far noisier than intuition suggests. Fourteen successes out of twenty gives a 95% [[confidence interval]] of roughly 48% to 86% by the Wilson method, or 50% to 90% by the quick approximation worked below — either way an interval wide enough to contain most competing methods. Reporting 70% without that interval implies a precision the experiment did not produce, and comparing two such numbers as though the larger is better is not a comparison at all.",
+        "Two further hazards recur. Testing many variants and reporting the best is [[multiple comparisons]]: with twenty candidates you should expect one to look good by chance at the 5% level, which is why held-out confirmation of a selected winner matters. And [[seed variance]] in learned policies is often larger than the difference between methods, so a single training run per condition measures the seed rather than the method. Report the interval, report the seeds, and prefer a modest well-supported claim to a strong one that a competent reader will dismantle.",
       ],
       keyIdeas: [
         "Small binomial samples have very wide intervals — 14/20 spans roughly 48–86%.",
@@ -91,16 +91,22 @@ export const researchPractice: Module = {
         goal: "Put an honest interval on a typical hardware evaluation.",
         steps: [
           { note: "Start with the point estimate everyone reports." },
-          { math: "p̂ = 14 / 20 = 0.70" },
+          { math: String.raw`\hat p = \frac{14}{20} = 0.70` },
           { note: "The standard error of a proportion depends on the rate and the sample size." },
-          { math: "SE = √( p̂(1 − p̂) / n )\n   = √( 0.70 × 0.30 / 20 )\n   = √0.0105 = 0.102" },
+          { math: String.raw`\begin{aligned} \mathrm{SE} &= \sqrt{\frac{\hat p\,(1 - \hat p)}{n}} \\ &= \sqrt{\frac{0.70 \times 0.30}{20}} \\ &= \sqrt{0.0105} = 0.102 \end{aligned}` },
           { note: "A 95% interval is roughly two standard errors either side." },
-          { math: "0.70 ± 1.96 × 0.102\n= 0.70 ± 0.20\n= [0.50 , 0.90]" },
+          { math: String.raw`\begin{aligned} & 0.70 \pm 1.96 \times 0.102 \\ ={} & 0.70 \pm 0.20 \\ ={} & [0.50,\ 0.90] \end{aligned}` },
           { note: "Compare against a method scoring 12/20, which reports as 60%." },
-          { math: "12/20 → 0.60 ± 0.21 = [0.39 , 0.81]" },
+          { math: String.raw`\tfrac{12}{20} \to 0.60 \pm 0.21 = [0.39,\ 0.81]` },
           { note: "The intervals overlap almost entirely. Ten points of apparent difference is not evidence of a difference." },
         ],
         result: "Separating 70% from 60% with confidence needs roughly 350 trials per condition, not 20. Either run them, or report the interval and stop claiming an improvement.",
+        symbols: [
+          { tex: String.raw`\hat p`, say: "p hat", means: "The success rate you measured: 14 successes out of 20 trials." },
+          { tex: String.raw`\mathrm{SE}`, say: "S E", means: String.raw`Standard error: how much $\hat p$ would wobble if you reran the whole experiment.` },
+          { tex: "n", say: "n", means: "The number of trials, here 20." },
+          { tex: "1.96", say: "one point nine six", means: "How many standard errors either side give a 95% interval. Often rounded to 2." },
+        ],
       },
       sources: [ref.robotLearningTutorial, ref.vlaSurvey],
     },

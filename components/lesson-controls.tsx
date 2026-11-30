@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useProgress } from "@/lib/progress";
+import { useEffect } from "react";
+import { learner, useLearner } from "@/lib/progress";
 
 type Sibling = { slug: string; code: string; title: string } | null;
 
@@ -9,19 +10,28 @@ export function LessonControls({
   slug,
   prev,
   next,
+  hasCheck,
 }: {
   slug: string;
   prev: Sibling;
   next: Sibling;
+  hasCheck: boolean;
 }) {
-  const { completed, toggle } = useProgress();
-  const isDone = completed.includes(slug);
+  const record = useLearner().lessons[slug];
+  const isDone = record?.done !== undefined;
+  const passed = record?.check?.passed !== undefined;
+
+  // Remember the visit, so "Continue" can return here.
+  useEffect(() => {
+    learner.visit(slug);
+  }, [slug]);
 
   return (
     <div className="mt-14 border-t border-ink pt-8">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       <button
         type="button"
-        onClick={() => toggle(slug)}
+        onClick={() => learner.toggle(slug)}
         aria-pressed={isDone}
         className={`inline-flex items-center gap-3 border px-5 py-3 text-sm font-medium transition-colors ${
           isDone
@@ -39,6 +49,29 @@ export function LessonControls({
         />
         {isDone ? "Completed" : "Mark complete"}
       </button>
+      {hasCheck && (
+        <p className="text-sm text-muted">
+          {passed ? (
+            <>Check passed · first try {record?.check?.first}/{record?.check?.total}</>
+          ) : isDone ? (
+            <>
+              Marked complete without the check.{" "}
+              <a href="#check" className="text-ink underline decoration-hair underline-offset-4 hover:text-signal-deep">
+                Take it
+              </a>
+            </>
+          ) : (
+            <>
+              Or{" "}
+              <a href="#check" className="text-ink underline decoration-hair underline-offset-4 hover:text-signal-deep">
+                pass the check
+              </a>{" "}
+              to complete it.
+            </>
+          )}
+        </p>
+      )}
+      </div>
 
       <nav className="mt-8 grid gap-px border border-hair sm:grid-cols-2">
         {prev ? (
